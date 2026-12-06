@@ -22,7 +22,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap');
 :root{--soft-black:#0d0d0d;--gold:#d6a24a;--gold-bright:#f1c40f;--gold-muted:#9b6a1f;--bone:#d8d1bf}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}html{scroll-behavior:smooth}
 body{margin:0;font-family:'Inter',sans-serif;background:var(--soft-black);color:#d1d5db;padding-top:88px;cursor:none;overflow-x:hidden;-webkit-user-select:none;user-select:none}
 input,textarea{-webkit-user-select:auto;user-select:auto;cursor:text!important}
 a,button,.cursor-pointer{cursor:none!important}
@@ -81,7 +81,7 @@ h2,h3{color:#d8c37d}
 
 <div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
 <div class="gate-card">
-<img class="gate-face" src="favicon.png" alt="The Order">
+<img draggable="false" class="gate-face" src="favicon.png" alt="The Order">
 <h1 id="gateTitle">Welcome, friend</h1>
 <p>You are not alone. We are so glad you came. We have been expecting you.</p>
 <button class="gate-btn" id="gateBtn" type="button">Enter</button>
@@ -91,7 +91,7 @@ h2,h3{color:#d8c37d}
 
 <header class="top-nav">
 <nav class="max-w-7xl mx-auto px-5 py-2 flex items-center justify-between gap-8">
-<a href="#visage" class="flex items-center gap-5 group"><img src="favicon.png" alt="The Order logo" class="brand-logo transition duration-300 group-hover:scale-105"><span class="brand-text">The Order</span></a>
+<a href="#visage" class="flex items-center gap-5 group"><img draggable="false" src="favicon.png" alt="The Order logo" class="brand-logo transition duration-300 group-hover:scale-105"><span class="brand-text">The Order</span></a>
 <div class="nav-links flex items-center justify-end gap-10">
 <a href="#about" class="nav-link">Teachings</a>
 <a href="./chatroom.html" class="nav-link">The Serpent’s Coil</a>
@@ -107,7 +107,7 @@ h2,h3{color:#d8c37d}
 <div class="relative z-10 w-full max-w-6xl mx-auto">
 <h1 class="text-4xl md:text-6xl font-bold text-weeping-gold mb-4 main-heading-glow">The Weeping Order of the Serpent</h1>
 <p class="text-lg md:text-xl max-w-2xl mx-auto mb-8">We are the tragic surgeons of a broken world. We do not ask forgiveness. We keep records.</p>
-<div class="relative w-full max-w-xs md:max-w-md mx-auto mb-10"><img src="Mask-Image.png" alt="The Weeping Order mask with one tear and a golden band" class="animate-head-tilt cursor-pointer" id="mask-audio-control"></div>
+<div class="relative w-full max-w-xs md:max-w-md mx-auto mb-10"><img draggable="false" src="Mask-Image.png" alt="The Weeping Order mask with one tear and a golden band" class="animate-head-tilt cursor-pointer" id="mask-audio-control"></div>
 <audio id="mask-audio" src="The Weeping Servent Website Theme.mp3" style="display:none;"></audio>
 <div class="mt-6 mb-8 text-center">
 <h2 class="order-title">THE ORDER</h2>
@@ -148,7 +148,7 @@ h2,h3{color:#d8c37d}
 <h2 class="text-3xl md:text-5xl font-bold mb-4">The Collective Sorrow</h2>
 <div class="w-full max-w-4xl mx-auto bg-gray-900 p-8 rounded-lg shadow-lg border border-weeping-gold">
 <p class="text-lg md:text-xl mx-auto mb-4">You are not alone in your grief.</p>
-<div class="text-center"><div class="text-5xl md:text-8xl font-bold text-weeping-gold mb-2 sorrow-pulse"><span id="sorrowCounter">157</span></div>
+<div class="text-center"><div class="text-5xl md:text-8xl font-bold text-weeping-gold mb-2 sorrow-pulse"><span id="sorrowCounter">38</span></div>
 <p class="text-lg text-gray-400 leading-relaxed">others have heard the call of the Order. Some of them are listening now.</p></div>
 </div>
 </section>
@@ -199,9 +199,7 @@ h2,h3{color:#d8c37d}
 .queries details b{font-style:normal;color:var(--gold-muted,#9b6a1f)}
 .queries summary:focus-visible{outline:2px solid var(--gold,#d6a24a);outline-offset:3px}
 </style>
-<div class="doc-modal" id="doc-terms" hidden role="dialog" aria-modal="true" aria-labelledby="t-terms"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><h3 id="t-terms">Terms of Use</h3><p>By entering this site you agree to be gentle with what you find. Everything here is offered as it is, for reading. Please do not copy our words and call them your own.</p><p>Whatever you offer through the pilgrimage is received, and weighed by many. Not every offering is answered. The Order may change these terms at any time, quietly.
-
-These terms apply to all who enter, whether or not they were invited. The Order may change these terms at any time, quietly.</p></p></div></div><div class="doc-modal" id="doc-privacy" hidden role="dialog" aria-modal="true" aria-labelledby="t-privacy"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><h3 id="t-privacy">Privacy Policy</h3><p>We do not collect your personal data. The form on this site does not send what you write to any server.</p><p>Your browser may remember the time of your last submission so the form can pause for a short while. That note stays on your device.</p><p>Like any website, this one loads fonts, scripts and sound files from outside services, which may see your IP address when they do. We use no trackers and no advertising.</p></div></div><div class="doc-modal" id="doc-cookies" hidden role="dialog" aria-modal="true" aria-labelledby="t-cookies"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><h3 id="t-cookies">Cookies Policy</h3><p>We set no cookies. Your browser keeps two small notes on your device: that you passed the gate during this visit (it disappears when you close the tab), and the time of your last form submission.</p><p>You can remove both at any time by clearing this site’s data in your browser settings.</p></div></div><div class="doc-modal" id="doc-declaration" hidden role="dialog" aria-modal="true" aria-labelledby="t-declaration"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><h3 id="t-declaration">Declaration</h3><p>We declare that we owe nothing to any government, any authority, or any one person.</p><p>We declare that no one should be made to play god over another.</p><p>We declare that many have lived stolen lives, and that no one answered for it.</p><p>We declare that kindness is not a mask to be worn for a reputation.</p><p>We declare that the innocent will be protected, at all costs.</p><p>We declare that rot must be cleansed before it spreads, patiently and certainly, and that justice, like the serpent, remembers.</p><p>We do not seek. We remember.</p></div></div><div class="doc-modal" id="doc-faq" hidden role="dialog" aria-modal="true" aria-labelledby="t-faq"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><section class="queries">
+<div class="doc-modal" id="doc-terms" hidden role="dialog" aria-modal="true" aria-labelledby="t-terms"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><h3 id="t-terms">Terms of Use</h3><p>By entering this site you agree to be gentle with what you find. Everything here is offered as it is, for reading. Please do not copy our words and call them your own.</p><p>Whatever you offer through the pilgrimage is received, and weighed by many. Not every offering is answered. The Order may change these terms at any time, quietly.</p><p>By staying, you accept that we remember.</p></div></div><div class="doc-modal" id="doc-privacy" hidden role="dialog" aria-modal="true" aria-labelledby="t-privacy"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><h3 id="t-privacy">Privacy Policy</h3><p>We do not collect your personal data. The form on this site does not send what you write to any server.</p><p>Your browser may remember the time of your last submission so the form can pause for a short while. That note stays on your device.</p><p>Like any website, this one loads fonts, scripts and sound files from outside services, which may see your IP address when they do. We use no trackers and no advertising.</p></div></div><div class="doc-modal" id="doc-cookies" hidden role="dialog" aria-modal="true" aria-labelledby="t-cookies"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><h3 id="t-cookies">Cookies Policy</h3><p>We set no cookies. Your browser keeps two small notes on your device: that you passed the gate during this visit (it disappears when you close the tab), and the time of your last form submission.</p><p>You can remove both at any time by clearing this site’s data in your browser settings.</p></div></div><div class="doc-modal" id="doc-declaration" hidden role="dialog" aria-modal="true" aria-labelledby="t-declaration"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><h3 id="t-declaration">Declaration</h3><p>We declare that we owe nothing to any government, any authority, or any one person.</p><p>We declare that no one should be made to play god over another.</p><p>We declare that many have lived stolen lives, and that no one answered for it.</p><p>We declare that kindness is not a mask to be worn for a reputation.</p><p>We declare that the innocent will be protected, at all costs.</p><p>We declare that rot must be cleansed before it spreads, patiently and certainly, and that justice, like the serpent, remembers.</p><p>We do not seek. We remember.</p></div></div><div class="doc-modal" id="doc-faq" hidden role="dialog" aria-modal="true" aria-labelledby="t-faq"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><section class="queries">
 <h3 id="t-faq">Questions We've Been Asked</h3>
 <p class="note">Everyone is welcome to ask. Everyone is answered.</p>
 
@@ -371,7 +369,7 @@ let cooldownInterval,clickState=0;
 let synth;const ring=(n,d)=>Tone.start().then(()=>{synth=synth||new Tone.Synth().toDestination();synth.triggerAttackRelease(n,d)}).catch(()=>{});
 
 // Counter: same number for everyone, changes slowly (+3 max, -1 max per 3h slot)
-const BASE=157,START=Date.UTC(2026,11,6),SLOT=3*3600e3;
+const BASE=38,START=Date.UTC(2026,11,6),SLOT=3*3600e3;
 const rnd=i=>{const x=Math.sin(i*12.9898+78.233)*43758.5453;return x-Math.floor(x)};
 const step=i=>{const r=rnd(i);return r<.10?-1:r<.55?0:r<.83?1:r<.95?2:3};
 const members=()=>{const n=Math.max(0,Math.floor((Date.now()-START)/SLOT));let v=BASE;for(let i=1;i<=n;i++)v=Math.max(BASE,v+step(i));return v};
@@ -413,7 +411,7 @@ joinForm.reset();notBot.checked=false});
 
 document.addEventListener('mousemove',e=>{cursor.style.left=e.pageX+'px';cursor.style.top=e.pageY+'px'});
 document.querySelectorAll('a,button,.cursor-pointer,input,textarea,summary').forEach(el=>{el.addEventListener('mouseover',()=>cursor.classList.add('hovering'));el.addEventListener('mouseout',()=>cursor.classList.remove('hovering'))});
-document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
 });
 </script>
 </body>
