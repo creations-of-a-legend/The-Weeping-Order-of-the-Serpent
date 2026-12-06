@@ -148,7 +148,7 @@ h2,h3{color:#d8c37d}
 <h2 class="text-3xl md:text-5xl font-bold mb-4">The Collective Sorrow</h2>
 <div class="w-full max-w-4xl mx-auto bg-gray-900 p-8 rounded-lg shadow-lg border border-weeping-gold">
 <p class="text-lg md:text-xl mx-auto mb-4">You are not alone in your grief.</p>
-<div class="text-center"><div class="text-5xl md:text-8xl font-bold text-weeping-gold mb-2 sorrow-pulse"><span id="sorrowCounter">38</span></div>
+<div class="text-center"><div class="text-5xl md:text-8xl font-bold text-weeping-gold mb-2 sorrow-pulse"><span id="sorrowCounter">157</span></div>
 <p class="text-lg text-gray-400 leading-relaxed">others have heard the call of the Order. Some of them are listening now.</p></div>
 </div>
 </section>
@@ -371,7 +371,7 @@ let cooldownInterval,clickState=0;
 let synth;const ring=(n,d)=>Tone.start().then(()=>{synth=synth||new Tone.Synth().toDestination();synth.triggerAttackRelease(n,d)}).catch(()=>{});
 
 // Counter: same number for everyone, changes slowly (+3 max, -1 max per 3h slot)
-const BASE=38,START=Date.UTC(2026,11,6),SLOT=3*3600e3;
+const BASE=157,START=Date.UTC(2026,11,6),SLOT=3*3600e3;
 const rnd=i=>{const x=Math.sin(i*12.9898+78.233)*43758.5453;return x-Math.floor(x)};
 const step=i=>{const r=rnd(i);return r<.10?-1:r<.55?0:r<.83?1:r<.95?2:3};
 const members=()=>{const n=Math.max(0,Math.floor((Date.now()-START)/SLOT));let v=BASE;for(let i=1;i<=n;i++)v=Math.max(BASE,v+step(i));return v};
