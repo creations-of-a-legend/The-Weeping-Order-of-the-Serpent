@@ -78,6 +78,13 @@
       color: #b8a06a;
     }
 
+    .gate-note {
+      font-size: .8rem;
+      font-style: italic;
+      color: #8a7648;
+      margin: -.6rem 0 1.5rem;
+    }
+
     .btn {
       display: inline-block;
       border: 1px solid var(--gold-muted);
@@ -93,13 +100,27 @@
       transition: .2s ease;
     }
 
-    .btn:hover {
+    .btn:hover,
+    .btn:focus-visible {
       color: #ffd27a;
       box-shadow: 0 0 18px rgba(214, 162, 74, .22);
+      outline: none;
     }
 
     .gate {
       margin-top: .75rem;
+    }
+
+    .btn-archive {
+      border-color: rgba(155, 106, 31, .35);
+      color: var(--gold-muted);
+      font-size: .72rem;
+    }
+
+    .btn-archive:hover,
+    .btn-archive:focus-visible {
+      color: var(--gold);
+      border-color: var(--gold-muted);
     }
   </style>
 </head>
@@ -108,7 +129,8 @@
     <div class="popup">
       <img src="favicon.png" alt="The Order">
       <h1 id="popupTitle">The Coil is sealed</h1>
-      <p>The Serpent's Coil is currently under maintenance.<br>Please remain calm. The archive is still listening.</p>
+      <p>The Serpent's Coil is currently under maintenance.<br>Please remain calm. The Chorus is already discussing it.</p>
+      <p class="gate-note">Access is granted only to those who have submitted the form and have been approved.</p>
       <a class="btn" href="./index.html">Return</a>
       <div class="gate">
         <a class="btn btn-archive" href="./archive.html">Open the Archive</a>
