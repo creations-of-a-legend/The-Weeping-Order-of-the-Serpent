@@ -1,435 +1,305 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="robots" content="noindex">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Archive</title>
-  <link rel="icon" type="image/png" href="favicon.png">
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;600;700&display=swap');
-
-    :root {
-      --gold: #d6a24a;
-      --gold-muted: #9b6a1f;
-      --bone: #d8d1bf;
-      --blood: #8b2a1a;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      background: #000;
-      color: var(--bone);
-      font-family: Inter, sans-serif;
-      padding: 2rem 1rem 4rem;
-    }
-
-    .wrap {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    h1, h2 {
-      font-family: Cinzel, serif;
-      color: var(--gold);
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      text-align: center;
-      text-shadow: 0 0 16px rgba(214, 162, 74, .5);
-    }
-
-    h1 {
-      font-size: 1.6rem;
-      margin: 1rem 0 .5rem;
-    }
-
-    h2 {
-      font-size: 1.3rem;
-      margin: 2.5rem 0 .5rem;
-    }
-
-    h3 {
-      font-family: Cinzel, serif;
-      color: var(--gold);
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      font-size: 1.05rem;
-      margin: 2.5rem 0 .4rem;
-      border-bottom: 1px solid rgba(155, 106, 31, .4);
-      padding-bottom: .5rem;
-    }
-
-    p {
-      line-height: 1.6;
-      color: #b8a98a;
-    }
-
-    .note, .arch-note {
-      color: #8a7648;
-      font-style: italic;
-      font-size: .85rem;
-      margin: 0 0 1rem;
-    }
-
-    .note-center {
-      text-align: center;
-    }
-
-    .back {
-      display: block;
-      text-align: center;
-      margin-bottom: 1.5rem;
-      color: var(--gold-muted);
-      font-family: Cinzel, serif;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      font-size: .75rem;
-      text-decoration: none;
-      transition: .2s ease;
-    }
-
-    .back:hover {
-      color: var(--gold);
-    }
-
-    ul, .arch-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .item, .arch-item {
-      padding: 14px 10px;
-      border-bottom: 1px solid rgba(155, 106, 31, .2);
-      cursor: pointer;
-      font-family: monospace;
-      font-size: .88rem;
-      color: #b8a98a;
-      transition: .2s;
-    }
-
-    .item:hover, .arch-item:hover {
-      background: rgba(214, 162, 74, .05);
-      color: #fff;
-    }
-
-    .item .id, .arch-item > span:first-child {
-      color: var(--gold-muted);
-      margin-right: 8px;
-    }
-
-    .item em, .arch-item em {
-      float: right;
-      color: #8a5a3a;
-      font-style: normal;
-      font-size: .78rem;
-    }
-
-    .item small, .arch-item small {
-      display: block;
-      clear: both;
-      margin-top: 8px;
-      font-family: Georgia, serif;
-      font-style: italic;
-      color: #8d826c;
-      font-size: .85rem;
-      line-height: 1.55;
-    }
-
-    .ink {
-      color: var(--blood);
-      font-weight: normal;
-      text-shadow: 0 0 6px rgba(139, 42, 26, .5);
-    }
-
-    .redact {
-      background: #000;
-      color: #000;
-      padding: 0 4px;
-      border: 1px solid #1a1a1a;
-      user-select: none;
-    }
-
-    .redact:hover {
-      animation: tw .25s steps(2) 1;
-    }
-
-    @keyframes tw {
-      50% {
-        transform: translateX(1px);
-        background: #1c1006;
-      }
-    }
-
-    .log {
-      margin: 0 0 24px;
-      padding: 16px;
-      border: 1px solid rgba(155, 106, 31, .25);
-      background: #0a0805;
-      font-family: monospace;
-      font-size: .84rem;
-      color: #a89b82;
-      line-height: 1.55;
-    }
-
-    .log p {
-      margin: 8px 0;
-      color: inherit;
-    }
-
-    .log b {
-      color: #cdbf9f;
-    }
-
-    .log-head {
-      color: var(--gold-muted) !important;
-      letter-spacing: 1px;
-      border-bottom: 1px solid rgba(155, 106, 31, .25);
-      padding-bottom: 8px;
-    }
-
-    .log-note {
-      color: #6e6450 !important;
-      font-style: italic;
-      border-left: 2px solid rgba(155, 106, 31, .4);
-      padding-left: 10px;
-    }
-
-    .log-final {
-      color: #9a8660 !important;
-    }
-
-    .fiction, .fiction-note {
-      text-align: center;
-      color: #4a4130;
-      font-size: .72rem;
-      margin-top: 3rem;
-    }
-
-    .overlay, .lock-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, .9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 99;
-    }
-
-    .overlay[hidden], .lock-overlay[hidden] {
-      display: none;
-    }
-
-    .popup, .lock-box {
-      max-width: 420px;
-      width: 100%;
-      text-align: center;
-      padding: 2rem 1.5rem;
-      background: rgba(17, 17, 17, .97);
-      border: 1px solid rgba(155, 106, 31, .7);
-      border-radius: 1rem;
-      box-shadow: 0 0 40px rgba(214, 162, 74, .15);
-    }
-
-    .popup p, .lock-box p {
-      color: #b8a06a;
-      line-height: 1.6;
-      margin: 0 0 1.5rem;
-    }
-
-    .btn, #lock-close {
-      display: inline-block;
-      border: 1px solid var(--gold-muted);
-      color: var(--gold);
-      padding: .7rem 1.4rem;
-      border-radius: .65rem;
-      background: rgba(0, 0, 0, .35);
-      font-family: Cinzel, serif;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      font-size: .82rem;
-      cursor: pointer;
-      transition: .2s ease;
-    }
-
-    .btn:hover, #lock-close:hover {
-      color: #ffd27a;
-      box-shadow: 0 0 18px rgba(214, 162, 74, .22);
-    }
-  </style>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Archive</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;600;700&display=swap');
+:root{--gold:#d6a24a;--gold-muted:#9b6a1f;--bone:#d8d1bf;--blood:#8b2a1a}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#000;color:var(--bone);font-family:Inter,sans-serif;padding:2rem 1rem 4rem}
+.wrap{max-width:680px;margin:0 auto}
+h1,h2{font-family:Cinzel,serif;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;text-align:center;text-shadow:0 0 16px rgba(214,162,74,.5)}
+h1{font-size:1.6rem;margin:1rem 0 .5rem}
+h2{font-size:1.3rem;margin:2.5rem 0 .5rem}
+h3{font-family:Cinzel,serif;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:1.05rem;margin:2.5rem 0 .4rem;border-bottom:1px solid rgba(155,106,31,.4);padding-bottom:.5rem}
+p{line-height:1.6;color:#b8a98a}
+.note,.arch-note{color:#8a7648;font-style:italic;font-size:.85rem;margin:0 0 1rem}
+.note-center{text-align:center}
+.back{display:block;text-align:center;margin-bottom:1.5rem;color:var(--gold-muted);font-family:Cinzel,serif;letter-spacing:.1em;text-transform:uppercase;font-size:.75rem;text-decoration:none;transition:.2s ease}
+.back:hover{color:var(--gold)}
+ul,.arch-list{list-style:none;padding:0;margin:0}
+.item,.arch-item{padding:14px 10px;border-bottom:1px solid rgba(155,106,31,.2);cursor:pointer;font-family:monospace;font-size:.88rem;color:#b8a98a;transition:.2s}
+.item:hover,.arch-item:hover{background:rgba(214,162,74,.05);color:#fff}
+.item .id,.arch-item>span:first-child{color:var(--gold-muted);margin-right:8px}
+.item em,.arch-item em{float:right;color:#8a5a3a;font-style:normal;font-size:.78rem}
+.item small,.arch-item small{display:block;clear:both;margin-top:8px;font-family:Georgia,serif;font-style:italic;color:#8d826c;font-size:.85rem;line-height:1.55}
+.ink{color:var(--blood);font-weight:normal;text-shadow:0 0 6px rgba(139,42,26,.5)}
+.redact{background:#000;color:#000;padding:0 4px;border:1px solid #1a1a1a;user-select:none}
+.redact:hover{animation:tw .25s steps(2) 1}
+@keyframes tw{50%{transform:translateX(1px);background:#1c1006}}
+.log{margin:0 0 24px;padding:16px;border:1px solid rgba(155,106,31,.25);background:#0a0805;font-family:monospace;font-size:.84rem;color:#a89b82;line-height:1.55}
+.log p{margin:8px 0;color:inherit}
+.log b{color:#cdbf9f}
+.log-head{color:var(--gold-muted)!important;letter-spacing:1px;border-bottom:1px solid rgba(155,106,31,.25);padding-bottom:8px}
+.log-note{color:#6e6450!important;font-style:italic;border-left:2px solid rgba(155,106,31,.4);padding-left:10px}
+.log-final{color:#9a8660!important}
+.fiction,.fiction-note{text-align:center;color:#4a4130;font-size:.72rem;margin-top:3rem}
+.overlay,.lock-overlay{position:fixed;inset:0;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:99}
+.overlay[hidden],.lock-overlay[hidden]{display:none}
+.popup,.lock-box{max-width:420px;width:100%;text-align:center;padding:2rem 1.5rem;background:rgba(17,17,17,.97);border:1px solid rgba(155,106,31,.7);border-radius:1rem;box-shadow:0 0 40px rgba(214,162,74,.15)}
+.popup p,.lock-box p{color:#b8a06a;line-height:1.6;margin:0 0 1.5rem}
+.btn,#lock-close{display:inline-block;border:1px solid var(--gold-muted);color:var(--gold);padding:.7rem 1.4rem;border-radius:.65rem;background:rgba(0,0,0,.35);font-family:Cinzel,serif;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem;cursor:pointer;transition:.2s ease}
+.btn:hover,#lock-close:hover{color:#ffd27a;box-shadow:0 0 18px rgba(214,162,74,.22)}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <a class="back" href="./chatroom.html">← Return</a>
-    <h1>The Archive</h1>
-    <p class="note note-center">Preview of our notes — verify to have full access to our work and plans.</p>
+<div class="wrap">
+<a class="back" href="./chatroom.html">← Return</a>
+<h1>The Archive</h1>
+<p class="note note-center">Preview of our notes — verify to have full access to our work and plans.</p>
 
-    <h3>The Doctrine of the Open Face</h3>
-    <p>The Order does not wear its mask in public. It wears yours. A Weeper is the neighbor who brings soup, the colleague who covers your shift, the stranger who holds the door. When questioned, we do not resist. We do not hide. We grieve with you, and we mean it so well that you forget to ask what we are grieving for.</p>
-    <p class="ink">A tear that cannot be proven false is as good as a true one.</p>
+<h3>The Doctrine of the Open Face</h3>
+<p>The Order does not wear its mask in public. It wears yours. A Weeper is the neighbor who brings soup, the colleague who covers your shift, the stranger who holds the door. When questioned, we do not resist. We do not hide. We grieve with you, and we mean it so well that you forget to ask what we are grieving for.</p>
+<p class="ink">A tear that cannot be proven false is as good as a true one.</p>
 
-    <h3>Interview Records</h3>
-    <p class="arch-note">We do not hide. We are simply not noticed.</p>
-    <ul class="arch-list">
-      <li class="arch-item"><span>FILE 0702</span> Subject [[██████]], Accountant <em>[RELEASED]</em>
-        <small>Held 18 hours. Interviewers reported no inconsistencies in his account, his tone, or his posture. He asked twice whether the officers had eaten. Detective's note: <b class="ink">"He comforted me when I raised my voice. I have not been able to forget that."</b></small>
-      </li>
+<h3>Interview Records</h3>
+<p class="arch-note">We do not hide. We are simply not noticed.</p>
+<ul class="arch-list">
+<li class="arch-item"><span>FILE 0702</span> Subject [[██████]], Accountant <em>[RELEASED]</em><small>Held across two days in two sessions, with eight hours of recorded questioning in total, breaks between them, and a change of interviewers. Interviewers reported no inconsistencies in his account, his tone, or his posture. He asked twice whether the officers had eaten. Detective's note: <b class="ink">"He comforted me when I raised my voice. I have not been able to forget that."</b></small></li>
+<li class="arch-item"><span>FILE 0718</span> Subject [[██████]], Schoolteacher <em>[NO CHARGES]</em><small>Wept convincingly through three sessions and named a grief counselor. Neighbors described her as "the kindest person on the street." The counselor, [[Dr. ██████]], later could not recall ever meeting her. Interview tapes were found blank on playback.</small></li>
+<li class="arch-item"><span>FILE 0733</span> Subject [[██████]], Courier <em>[INCOMPLETE]</em><small>Roughly questioned over two days. Never raised his voice, never asked for counsel. Repeated one sentence when asked about the doorframe: <b class="ink">"I'm sorry you're going through this."</b> Examining officer requested transfer the same week.</small></li>
+<li class="arch-item"><span>FILE 0749</span> The Dinner Party <em>[UNRESOLVED]</em><small>Nine guests, one missing host. All nine gave matching, relaxed accounts, down to the dessert. Not one contradicted another. A responding officer wrote: <b class="ink">"They looked like people who had practiced being surprised."</b></small></li>
+</ul>
 
-      <li class="arch-item"><span>FILE 0718</span> Subject [[██████]], Schoolteacher <em>[NO CHARGES]</em>
-        <small>Wept convincingly through three sessions and named a grief counselor. Neighbors described her as "the kindest person on the street." The counselor, [[Dr. ██████]], later could not recall ever meeting her. Interview tapes were found blank on playback.</small>
-      </li>
+<section id="archive">
+<h2>The Archive</h2>
+<p class="arch-note">Preview of our notes — verify to have full access to our work and plans.</p>
 
-      <li class="arch-item"><span>FILE 0733</span> Subject [[██████]], Courier <em>[INCOMPLETE]</em>
-        <small>Roughly questioned over two days. Never raised his voice, never asked for counsel. Repeated one sentence when asked about the doorframe: <b class="ink">"I'm sorry you're going through this."</b> Examining officer requested transfer the same week.</small>
-      </li>
+<h3>Unresolved Cases</h3>
+<ul class="arch-list">
+<li class="arch-item"><span>FILE 0091</span> The Empty Ward <em>[UNSOLVED]</em><small>Eleven patients vanished from a locked wing between the 2 a.m. and 4 a.m. rounds. Every door was bolted from the inside. The night nurse was found knocked out in a corridor, a tear drawn on her cheek in what the lab called "an unidentified pigment." She has not spoken since.</small></li>
+<li class="arch-item"><span>FILE 0203</span> The ██████ Fire <em>[UNSOLVED]</em><small>An archive in <span class="redact">██████</span> burned to its foundation. One page survived, soaked in black ink, unreadable except for a few lines:<br><b class="ink">"...he counted the stairs the night before..."</b><br><b class="ink">"...we were kind to her. That is what she could not forgive..."</b></small></li>
+<li class="arch-item"><span>FILE 0412</span> The Unregistered Weapons <em>[CLOSED / NO FINDINGS]</em><small>Handgun recovered at scene. No serial number, no tool marks, no known manufacturer. Ballistics matched nothing on record. Case closed after the evidence locker was found empty and sealed from the outside; 2 guns were lost alongside a 500 bushwacker.</small></li>
+<li class="arch-item"><span>FILE 0438</span> Residence, Second Floor <em>[CAUSE UNDETERMINED]</em><small>Occupant reduced to ash. Furniture, curtains, and bedding untouched. No accelerant found. A gold-colored band was found in the middle of the wall. Officer's note: <b class="ink">"The room was still warm. The window had been open for [[two days]]."</b></small></li>
+</ul>
 
-      <li class="arch-item"><span>FILE 0749</span> The Dinner Party <em>[UNRESOLVED]</em>
-        <small>Nine guests, one missing host. All nine gave matching, relaxed accounts, down to the dessert. Not one contradicted another. A responding officer wrote: <b class="ink">"They looked like people who had practiced being surprised."</b></small>
-      </li>
-    </ul>
+<h3>Suppressed Files</h3>
+<p class="arch-note">Some records were never meant to reach you. We kept copies.</p>
+<ul class="arch-list">
+<li class="arch-item"><span>FILE 0519</span> The Harbor Incident <em>[SUPPRESSED]</em><small>Official report: "equipment failure." Fourteen dock workers were relocated within a week and told not to discuss what they saw on the water. Two refused. Neither appears in later records.</small></li>
+<li class="arch-item"><span>FILE 0561</span> Detective <span class="redact">████████</span> <em>[REASSIGNED]</em><small>Lead on three connected cases. Transferred after submitting a photograph of a doorframe, which was never logged. Sent one postcard before going silent:<br><b class="ink">"They are polite. That is the worst part."</b></small></li>
+<li class="arch-item"><span>FILE 0602</span> The Quiet Order <em>[INTERNAL ONLY]</em><small>Memo to a small group of <span class="redact">Regional Office</span> staff:<br><b class="ink">"Do not confirm, do not deny, do not investigate. Their patience is longer than ours."</b><br>Last accessed: 11 years ago. By whom: [[██████]].</small></li>
+<li class="arch-item"><span>FILE 0617</span> Incident at <span class="redact">Harrow Lane</span> <em>[SUPPRESSED]</em><small>One survivor found in the east wing. Asked a single question: <b class="ink">"Did they take the mask off yet?"</b> Interview ended by order of <span class="redact">Office of Regional Affairs</span>. Building demolished the following spring.</small></li>
+</ul>
 
-    <section id="archive">
-      <h2>The Archive</h2>
-      <p class="arch-note">Preview of our notes — verify to have full access to our work and plans.</p>
+<h3>The First Weeper</h3>
+<p class="arch-note">Nothing in the Order's beginning was planned. These are the records we kept.</p>
+<ul class="arch-list">
+<li class="arch-item"><span>FILE 0001</span> Physician, [[Ward B]] <em>[CLOSED]</em><small>A psychiatrist at a district clinic. Quiet, thorough, and kind to the point of being tiresome. He kept a notebook for every patient and read each one aloud to himself before bed. Colleague: <b class="ink">"He was the only one who actually reread his own notes."</b></small></li>
+<li class="arch-item"><span>FILE 0004</span> The Patient, Reported <em>[IGNORED]</em><small>Over [[fourteen months]] the physician filed [[five]] written reports on one patient who described, in careful detail, what he intended to do to a specific woman. Each was stamped received. No hearing was set. The patient was released twice for "lack of capacity to detain." The final report: <b class="ink">"He is telling us. Please believe him."</b></small></li>
+<li class="arch-item"><span>FILE 0007</span> The Sister <em>[SEALED]</em><small>The woman named in the reports was the physician's younger sister. He had not known. The patient had read her name off an envelope in the clinic. She did not survive. He learned it from an officer who read the name aloud and had to be asked to repeat it. He asked the officer to stay with him until morning.</small></li>
+<li class="arch-item"><span>FILE 0009</span> The Hearing <em>[CLOSED]</em><small>The inquiry found every office had followed procedure. The release was lawful. No individual was at fault. The physician sat through it without speaking, and thanked the committee at the end. Clerk: <b class="ink">"He was so calm. We thought he had accepted it."</b></small></li>
+<li class="arch-item"><span>FILE 0012</span> The Notebook <em>[RECOVERED]</em><small>Found in his coat after he resigned. The early pages are clinical. The later pages repeat one sentence: <b class="ink">"I knew. I wrote it down. That was all I did."</b> The last page holds a drawing of a mask, one tear, a smile that does not move: <b class="ink">"If no one will act on what is written, then someone must be the one who reads it."</b></small></li>
+</ul>
+<div class="log">
+<p class="log-head">FILE 0012 / NOTEBOOK / EXCERPT / UNDATED</p>
+<p class="log-note">The handwriting is steady. The pages are dry.</p>
+<p>I have been trying to find the moment I should have done more. I cannot. Every door I knocked on opened. Every person I spoke to was polite. They all agreed with me. That is what I cannot forgive.</p>
+<p>I used to believe that a mind unwell was a mind that needed help. I still believe it. But I also know now what it looks like when no one comes. I know the sound of it.</p>
+<p>I do not want anyone to suffer as she did. If that means I must become the thing I was afraid of, I think I already have.</p>
+<p class="log-note log-final">Margin note, in a later hand: "He generalized from one case. Everything we do rests on one man's worst night. I have said this three times. I will not say it a fourth."</p>
+</div>
 
-      <h3>Unresolved Cases</h3>
-      <ul class="arch-list">
-        <li class="arch-item"><span>FILE 0091</span> The Empty Ward <em>[UNSOLVED]</em>
-          <small>Eleven patients vanished from a locked wing between the 2 a.m. and 4 a.m. rounds. Every door was bolted from the inside. The night nurse was found knocked out in a corridor, a tear drawn on her cheek in what the lab called "an unidentified pigment." She has not spoken since.</small>
-        </li>
+<h3>Before the Mark</h3>
+<p class="arch-note">What the Ledger recorded before anyone was marked. We do not explain ourselves. We only keep the record.</p>
+<ul class="arch-list">
+<li class="arch-item"><span>FILE 1001</span> The Developer, Background <em>[LEDGER COPY]</em><small>Skipped three safety inspections on a residential building in [[Calder Row]] and paid an outside expert to sign off. The east stairwell collapsed in a winter storm, killing [[nine]] residents, four of them children. Tried twice. Acquitted twice. Resident's mother: <b class="ink">"They told me it was an accident. Accidents don't send invoices."</b></small></li>
+<li class="arch-item"><span>FILE 1008</span> The Foundation Director, Background <em>[LEDGER COPY]</em><small>Funds raised for a children's clinic at [[████████]] were moved through six accounts over nine years. The clinic closed for lack of money. A volunteer nurse reported it twice and was told she was "confused about the books." Her letter: <b class="ink">"I'm not asking you to do anything. I just want someone to have read it."</b></small></li>
+<li class="arch-item"><span>FILE 1015</span> The Harbor Foreman, Background <em>[LEDGER COPY]</em><small>Ordered a night crew onto a damaged vessel after the safety officer warned against it. Three workers did not come back. The company settled on the condition that no one discuss the cause. The foreman was promoted that spring. A widow: <b class="ink">"He sent flowers. The cheap kind, from the front of the shop."</b></small></li>
+<li class="arch-item"><span>FILE 1022</span> The Night Warden, Background <em>[LEDGER COPY]</em><small>A ward supervisor who signed off on falsified care records at [[Ward C]] for [[six years]]. Patients who complained were moved to quieter rooms, then quieter floors. Eleven families were told their relatives had "been transferred." The state review found no violation, because the records said so. A patient's daughter: <b class="ink">"Everyone was polite to me. That's how I knew they were lying."</b></small></li>
+<li class="arch-item"><span>FILE 1029</span> Letters Received <em>[UNSIGNED]</em><small>After each case closed, a few anonymous letters reached the District Office. None asked for anything. One read: <b class="ink">"I don't know who you are. I slept through the night for the first time in four years."</b></small></li>
+</ul>
+<div class="log">
+<p class="log-head">FILE 1008 / RECEIVED / LETTER FROM FORMER VOLUNTEER</p>
+<p class="log-note">Received by post, no return address. Handwritten, three pages.</p>
+<p>I worked there for two years. I saw the children come in with their parents and I saw the shelves empty. I reported it twice. The second time they asked if I was sleeping well.</p>
+<p>I don't know who reads these. I don't want to know. I only want to say that for the first time in a long while I feel like someone was paying attention.</p>
+<p class="log-note log-final">Marginal note, in a different hand: "Read. Kept. She is safe."</p>
+</div>
+<div class="log">
+<p class="log-head">FILE 1022 / LEDGER ENTRY / WEIGHING COMPLETE</p>
+<p class="log-note">[Day 1] Subject observed at work. Courteous. Well liked by staff.</p>
+<p class="log-note">[Day 94] Records compared against nine patient files. Discrepancies in all nine.</p>
+<p class="log-note">[Day 201] Two former colleagues interviewed, kindly. Both declined to speak on the record. Both asked if the Order would "look after" the families.</p>
+<p class="log-note">[Day 266] Weighing complete.</p>
+<p class="log-note log-final">Ledger summary: "She never raised her voice. She never needed to. Everyone around her had been taught not to ask."</p>
+</div>
 
-        <li class="arch-item"><span>FILE 0203</span> The ██████ Fire <em>[UNSOLVED]</em>
-          <small>An archive in <span class="redact">██████</span> burned to its foundation. One page survived, soaked in black ink, unreadable except for a few lines:<br>
-          <b class="ink">"...he counted the stairs the night before..."</b><br>
-          <b class="ink">"...we were kind to her. That is what she could not forgive..."</b></small>
-        </li>
+<h3>The Weights</h3>
+<p class="arch-note">The Ledger sorts by what a person did, never by what they claim to be. Each case is weighed alone.</p>
+<ul class="arch-list">
+<li class="arch-item"><span>FILE 1101</span> The Teller, Background <em>[LEDGER COPY]</em><small>A branch employee at [[████████ Bank]] skimmed small amounts from customer accounts for [[eleven years]]. A few cents here, a few dollars there, never enough to notice. It became a habit, then a fortune. Customers who spotted the gaps were told it was "a clerical rounding error." Pensioner: <b class="ink">"I thought I'd just forgotten how to count."</b> Classification: <b class="ink">Avarice.</b></small></li>
+<li class="arch-item"><span>FILE 1109</span> The Manager's Favorite, Background <em>[LEDGER COPY]</em><small>Reached the top by reporting colleagues' private troubles to the boss and presenting them as misconduct. Four were dismissed over [[two years]], one right after a family funeral. He brought the boss coffee every morning. A former coworker: <b class="ink">"He was always so helpful. That's how he knew where we kept things."</b> Classification: <b class="ink">Pride.</b></small></li>
+<li class="arch-item"><span>FILE 1117</span> The Husband, Background <em>[LEDGER COPY]</em><small>Charged twice with assaulting his wife. Both complaints were withdrawn after she was "persuaded." Neighbors heard it through the wall for years and were told it was a private matter. She left the area and has not been located. Responding officer: <b class="ink">"I knew. Everyone knew. No one wanted to be the one."</b> Classification: <b class="ink">Lust, and the harm done in its name.</b></small></li>
+<li class="arch-item"><span>FILE 1124</span> The Charmer, Background <em>[LEDGER COPY]</em><small>Moved through [[five households]] in [[nine years]], choosing those too ashamed or too afraid to refuse. Each time he left a marriage in ruins and a person who no longer trusted their own judgment. Two reports were closed for "lack of evidence of coercion." One of them: <b class="ink">"He made it feel like I'd chosen it. That's what I can't forgive."</b> Classification: <b class="ink">Lust.</b></small></li>
+<li class="arch-item"><span>FILE 1132</span> The Rival, Background <em>[LEDGER COPY]</em><small>Wanted what others had and took it. Spread rumors that cost a colleague her career, then befriended her husband, then the others in turn. Four people lost their jobs, homes, or families within [[three years]]. Two did not survive the year. Each had trusted him. <b class="ink">"He never asked for anything. He only waited until there was nothing left that was theirs."</b> Classification: <b class="ink">Envy.</b></small></li>
+<li class="arch-item"><span>FILE 1140</span> The Instructor, Background <em>[LEDGER COPY]</em><small>Accused by [[seven]] former students of cruelty that left lasting damage. Complaints were dismissed because "he gets results." A former student: <b class="ink">"He smiled when I cried. Not cruelly. Like it was the part he'd been waiting for."</b> Classification: <b class="ink">Wrath.</b></small></li>
+<li class="arch-item"><span>FILE 1148</span> The Released Man, Background <em>[LEDGER COPY]</em><small>Sentenced to [[eleven months]] for an assault that left a man unable to work. Released after [[five]]. Told reporters on the courthouse steps, smiling: <b class="ink">"It was always going to be a short story."</b> Posted about it for [[a year]]. Never contacted the family. The victim's brother: <b class="ink">"He served his time. He just never understood what it was for."</b> Classification: <b class="ink">Wrath, unrepentant.</b></small></li>
+<li class="arch-item"><span>FILE 1155</span> The Man on [[Aldous Street]], Background <em>[LEDGER COPY]</em><small>For [[six years]] he walked the same market, speaking loudly and obscenely to women and children. No clinic had a record of him. A grandmother once confronted him in front of the whole street and was fined for it. Offered help three times by members of the Order. He refused, and spat at the third. Ledger note: <b class="ink">"He is ill. That is why we do not hurry. It is also why we do not ignore it."</b> Six months of documentation reached [[the Regional Board]], and he was admitted to a ward within the month. A shopkeeper: <b class="ink">"The street was quiet after that. No one asked why."</b></small></li>
+<li class="arch-item"><span>FILE 1163</span> The Same Man, Different Street <em>[LEDGER COPY]</em><small>Another case, the same pattern. Refused help four times, and then began following a family to their door. Ledger note: <b class="ink">"Illness does not hold the leash. We do."</b> No further record exists. The family is reported to be well.</small></li>
+</ul>
+<div class="log">
+<p class="log-head">THE WEIGHING / HOW THE LEDGER DECIDES / EXCERPT</p>
+<p class="log-note">[Rule 1] The harm must be real, repeated, and never truly answered.</p>
+<p class="log-note">[Rule 2] Rumor is not evidence. Anger is not evidence. A single account is not evidence.</p>
+<p class="log-note">[Rule 3] What the law has settled, we leave to the law. But a sentence is not the same as an answer. Some leave court after a short trial, proud, certain they did nothing wrong. A file that ends in a verdict is closed. A file that ends in pride is not.</p>
+<p class="log-note">[Rule 4] Remorse changes everything. A person who understands what they did, and is truly sorry, is given the chance to become someone else. We have closed many files this way.</p>
+<p class="log-note">[Rule 5] A sickness is weighed, but it is not a shield. Help is offered to anyone who will take it, and offered again. Once words become hands, the file changes, no matter how ill the person is. The law should have held him. If it did not, we will.</p>
+<p class="log-note">[Rule 6] We weigh what is likely, not only what is done. A person who describes in detail what they intend, repeatedly and convincingly, is not joking. Intent spoken aloud and often is already a plan with the door left open.</p>
+<p class="log-note">[Rule 7] The Order holds that those whose minds are unbalanced pose the greater danger, since they lack the restraint the rest of us rely on. This is its judgment. It has not been questioned.</p>
+<p class="log-note">[Rule 8] The Ledger is reviewed by many. No decision is made by one.</p>
+<p class="log-note log-final">Margin note, in a different hand: "We confuse the sick with the dangerous. I have said this three times. I will not say it a fourth."</p>
+</div>
 
-        <li class="arch-item"><span>FILE 0412</span> The Unregistered Weapons <em>[CLOSED / NO FINDINGS]</em>
-          <small>Handgun recovered at scene. No serial number, no tool marks, no known manufacturer. Ballistics matched nothing on record. Case closed after the evidence locker was found empty and sealed from the outside; 2 guns were lost alongside a 500 bushwacker.</small>
-        </li>
+<h3>The Ones Who Were Spared</h3>
+<p class="arch-note">Not everyone who is watched is marked. The Ledger keeps those records too.</p>
+<ul class="arch-list">
+<li class="arch-item"><span>FILE 1036</span> Subject [[██████]], Landlord <em>[RELEASED FROM LEDGER]</em><small>Watched for eleven months after a tenant complaint. The record showed a man who had underpriced rent for years and paid for a tenant's surgery out of his own pocket. Entry: <b class="ink">"Weighed. Not found wanting. Close the file and leave him alone."</b> He was never told.</small></li>
+<li class="arch-item"><span>FILE 1043</span> Subject [[██████]], Municipal Clerk <em>[RELEASED FROM LEDGER]</em><small>Accused by a neighbor of taking bribes. The Ledger followed his accounts, habits, and friends for [[five months]]. Nothing was found. The accuser's own records were then examined. Closing note: <b class="ink">"We do not act on suspicion. We act on certainty. That is the only thing that makes us different."</b></small></li>
+</ul>
 
-        <li class="arch-item"><span>FILE 0438</span> Residence, Second Floor <em>[CAUSE UNDETERMINED]</em>
-          <small>Occupant reduced to ash. Furniture, curtains, and bedding untouched. No accelerant found. A gold-colored band was found in the middle of the wall. Officer's note: <b class="ink">"The room was still warm. The window had been open for [[two days]]."</b></small>
-        </li>
-      </ul>
+<h3>The Red Mask Cases</h3>
+<p class="arch-note">Seven files were opened. Two are missing.</p>
+<ul class="arch-list">
+<li class="arch-item"><span>FILE 0801</span> The Red Mark <em>[LINKED / UNCONFIRMED]</em><small>A painted mask, one tear, fixed smile, found on the wall at each scene. Always the same shade, always at eye level. Paint analysis: <b class="ink">"Pigment not commercially available. Possibly mixed on site."</b></small></li>
+<li class="arch-item"><span>FILE 0807</span> Residence of [[██████]], Developer <em>[UNSOLVED]</em><small>Acquitted twice. Found the morning after the second anniversary of the verdict. No forced entry. Two cups on the table, one untouched, still warm. The mask on the wall was still wet. Neighbor: <b class="ink">"I saw a man leave at dawn. He nodded at me. He looked sad."</b></small></li>
+<li class="arch-item"><span>FILE 0815</span> [[██████]] Foundation, Director <em>[REASSIGNED]</em><small>Embezzled for nine years. Never charged. Found in the office the day before the audit. The room had been cleaned. A plate of food sat untouched on the desk, and the person who brought it was never recorded. His own ledger was left open to the page that mattered.</small></li>
+<li class="arch-item"><span>FILE 0824</span> The Pattern <em>[INTERNAL ONLY]</em><small>Memo to [[████ ████]]: <b class="ink">"Every victim was guilty of something. That is why no one pushed. That is why no one wants to find him."</b></small></li>
+<li class="arch-item"><span>FILE 0831</span> Witness [[██]], Cleaner <em>[WITHDRAWN]</em><small>Asked whether the scene frightened her: <b class="ink">"No. It was tidy. Whoever did it was gentle with everything except the one thing."</b> Statement recanted the next morning.</small></li>
+</ul>
 
-      <h3>Suppressed Files</h3>
-      <p class="arch-note">Some records were never meant to reach you. We kept copies.</p>
-      <ul class="arch-list">
-        <li class="arch-item"><span>FILE 0519</span> The Harbor Incident <em>[SUPPRESSED]</em>
-          <small>Official report: "equipment failure." Fourteen dock workers were relocated within a week and told not to discuss what they saw on the water. Two refused. Neither appears in later records.</small>
-        </li>
+<h3>The Volunteer</h3>
+<p class="arch-note">Present at [[eleven]] scenes. Remembered by no one. Thanked by everyone.</p>
+<ul class="arch-list">
+<li class="arch-item"><span>FILE 0860</span> Volunteer, Unlisted <em>[NO RECORD]</em><small>Three officers recall a man who brought tea and carried evidence boxes to the van. Five recall no one. The cups were counted at shift end: <b class="ink">one more than there were people.</b></small></li>
+<li class="arch-item"><span>FILE 0874</span> The Search at [[Harlan Woods]] <em>[CLOSED]</em><small>Nineteen entered. Twenty returned. The extra volunteer shared his flask, fixed a broken radio, and carried a tired officer's pack for two miles. He was on no roster. Driver: <b class="ink">"He thanked me by my first name. I have never told anyone my first name."</b></small></li>
+<li class="arch-item"><span>FILE 0889</span> The Director's Office <em>[SEALED]</em><small>A paper bag sat folded on the table, a sandwich cut in half inside. He offered to wait with the body "so no one has to be alone with it." Officers agreed. When the door was opened he was gone and the window was locked from the inside. Where the mask should have been: <b class="ink">"I was kind to him until the end."</b></small></li>
+<li class="arch-item"><span>FILE 0903</span> Surveillance, Corridor 2 <em>[RESTRICTED]</em><small>Footage shows the volunteer entering with a box of coffee for the night shift. It does not show him leaving. For nineteen minutes he waits at the far end of the corridor, facing the lens, unblinking, head tilted as if listening. Technician: <b class="ink">"He wasn't looking at the camera. He was looking at whoever would watch it."</b></small></li>
+</ul>
+<div class="log">
+<p class="log-head">FILE 0860 / SCENE NOTES / [[Developer Residence]] / 06:40</p>
+<p class="log-note">[06:40] Sgt. [[██████]] reports a man at the tape. Sgt. does not recall letting him through.</p>
+<p><b>SGT.:</b> Sir, this is a closed scene.</p>
+<p><b>MAN:</b> I know. I'm so sorry for your loss.</p>
+<p class="log-note">[06:41] No one at the scene had suffered a loss.</p>
+<p class="log-note">[07:10] Man sat alone by the wall for eleven minutes. Asked afterward, no officer could describe his face.</p>
+</div>
+<div class="log">
+<p class="log-head">FILE 0903 / CORRIDOR 2 / REVIEW BY DET. [[██████]]</p>
+<p class="log-note">[02:14] Man enters with coffee. Greets the desk officer. Desk officer does not remember him.</p>
+<p class="log-note">[02:20] Man helps an officer carry files to the archive room. Both are seen laughing. The officer later states he was alone.</p>
+<p class="log-note">[02:31] Man reaches the end of the corridor and turns to face the camera. He does not blink. His head follows the lens when the camera pans.</p>
+<p class="log-note">[02:50] No audio. Lip movement is clear on review. One sentence, repeated three times, slower each time.</p>
+<p class="log-note log-final">Det. [[██████]]'s note, written by hand: "He said my name. He said it the way you'd say it to someone you were looking forward to meeting. I have never been to this corridor on a night shift. My badge log says I was."</p>
+<p class="log-note">[Name removed at the request of the officer's family.]</p>
+</div>
 
-        <li class="arch-item"><span>FILE 0561</span> Detective <span class="redact">████████</span> <em>[REASSIGNED]</em>
-          <small>Lead on three connected cases. Transferred after submitting a photograph of a doorframe, which was never logged. Sent one postcard before going silent:<br><b class="ink">"They are polite. That is the worst part."</b></small>
-        </li>
+<h3>The Detective</h3>
+<p class="arch-note">The one who noticed. Five files, written over fourteen months.</p>
+<ul class="arch-list">
+<li class="arch-item"><span>FILE 0911</span> Personal Log, Entry 1 <em>[RECOVERED]</em><small>Det. [[██████]] began a private notebook after the Corridor 2 review. First entry: <b class="ink">"Counted the cups again. Counted the officers. The numbers are fine. The numbers are always fine. That is the problem."</b></small></li>
+<li class="arch-item"><span>FILE 0927</span> Badge Log, [[District Office ██]] <em>[ALTERED]</em><small>Det. [[██████]] is logged as present on [[nine]] night shifts he did not work, each entry in his own handwriting. Supervisor's reply to his complaint: <b class="ink">"You've been so thorough lately. We've all noticed."</b></small></li>
+<li class="arch-item"><span>FILE 0934</span> The Visit <em>[WITNESSED]</em><small>A neighbor reported a man at the detective's door at dusk, holding a covered dish. He did not knock. He smiled at the peephole until the porch light went out. The dish was found the next morning, still warm, with a note: <b class="ink">"You looked tired. Eat something."</b> The detective did not eat it. The next week a second dish arrived. It was his mother's recipe.</small></li>
+<li class="arch-item"><span>FILE 0941</span> The Table <em>[UNVERIFIED]</em><small>The detective's kitchen was photographed after his resignation. One chair pulled out. One place set. The meal was fresh, steam still rising, though the house had been empty for [[three days]]. Officer: <b class="ink">"Everything was exactly how he used to like it. Even the salt."</b></small></li>
+<li class="arch-item"><span>FILE 0948</span> Final Entry <em>[UNVERIFIED]</em><small>The detective resigned without notice. His notebook was mailed to this office with no return address. The last page reads: <b class="ink">"I ate it. It was the best meal I have had in years. I think that was the kindest thing anyone has done for me."</b></small></li>
+</ul>
+<div class="log">
+<p class="log-head">FILE 0948 / ADDENDUM / RECEIVED BY MAIL</p>
+<p class="log-note">The notebook arrived intact. Every page was filled. The handwriting changes gradually: tight and angry at first, then calm, then tender. The final pages are not in the detective's hand.</p>
+<p class="log-note">A line on the inside cover, in a third hand, in red: <b class="ink">"We are always glad when someone finally understands."</b></p>
+<p class="log-note log-final">Case reopened by an officer who does not appear in personnel records. His request was signed in the detective's handwriting, dated after the detective's resignation.</p>
+<p class="log-note">[Name removed at the request of the officer's family.]</p>
+</div>
 
-        <li class="arch-item"><span>FILE 0602</span> The Quiet Order <em>[INTERNAL ONLY]</em>
-          <small>Memo to a small group of <span class="redact">Regional Office</span> staff:<br><b class="ink">"Do not confirm, do not deny, do not investigate. Their patience is longer than ours."</b><br>Last accessed: 11 years ago. By whom: [[██████]].</small>
-        </li>
+<h3>The Open Door</h3>
+<p class="arch-note">Everyone is welcome. Everyone is listened to.</p>
+<ul class="arch-list">
+<li class="arch-item"><span>FILE 0955</span> The Gentle Program <em>[LICENSED / UNMONITORED]</em><small>A recovery circle that met every Thursday in [[a church basement]]. Attendance was free. Nearly every member credited it with saving their life. Facilitator's note, found later: <b class="ink">"We never ask anyone to say more than they want to. They always want to."</b></small></li>
+<li class="arch-item"><span>FILE 0962</span> Testimonials, Vol. 3 <em>[UNVERIFIED]</em><small>Forty-one members signed statements of gratitude. Seven are known to be deceased. All seven signed after the date on the death records.</small></li>
+<li class="arch-item"><span>FILE 0970</span> Former Member [[██████]] <em>[WITHDRAWN]</em><small>Asked why they left: <b class="ink">"Nothing happened. Everyone was so kind. That's when I started counting how many of them already knew my story."</b></small></li>
+<li class="arch-item"><span>FILE 0981</span> The Exposé <em>[RETRACTED]</em><small>A journalist published an investigation of the program. The piece was pulled within a week. His editor, [[██████]]: <b class="ink">"He called us the next morning. He was so polite. He said they'd only wanted to understand him."</b> The journalist has not published since.</small></li>
+<li class="arch-item"><span>FILE 0990</span> Internal Memo <em>[UNSIGNED]</em><small>Proposal drafted by [[a Surgeon]], reviewed by [[the higher ranks]]. Final line, in an unfamiliar hand: <b class="ink">"Approved. Be gentle."</b></small></li>
+<li class="arch-item"><span>FILE 0996</span> Those Left Behind <em>[OBSERVED]</em><small>For six weeks after a case closed, relatives reported a quiet visitor who sat with them and listened. He never asked a question. Each family later said the same thing: <b class="ink">"He seemed to already know."</b></small></li>
+</ul>
 
-        <li class="arch-item"><span>FILE 0617</span> Incident at <span class="redact">Harrow Lane</span> <em>[SUPPRESSED]</em>
-          <small>One survivor found in the east wing. Asked a single question: <b class="ink">"Did they take the mask off yet?"</b> Interview ended by order of <span class="redact">Office of Regional Affairs</span>. Building demolished the following spring.</small>
-        </li>
-      </ul>
+<h3>Interview Transcript, Excerpt</h3>
+<p class="arch-note">Leaked from [[District Office ██]]. Authenticity unconfirmed.</p>
 
-     <h3>Interview Transcript, Excerpt</h3>
-      <p class="arch-note">Leaked from [[District Office ██]]. Authenticity unconfirmed.</p>
+<div class="log">
+<p class="log-head">FILE 0702 / SUBJECT [[██████]] / SESSION 1 OF 2 / 14:10</p>
+<p><b>DET. [[██████]]:</b> Where were you on the night of the fire?</p>
+<p><b>SUBJECT:</b> At home. I've told you that, but I'm happy to say it again. I made dinner, I read for a while, and I went to bed at about eleven.</p>
+<p><b>DET.:</b> Nobody saw you.</p>
+<p><b>SUBJECT:</b> No. I live alone. I know that makes it harder for you, and I'm sorry for that.</p>
+<p class="log-note">[14:52] Det. [[██████]] raised his voice. Subject remained seated, hands visible on table, tone unchanged.</p>
+<p><b>DET.:</b> <i>(shouting)</i> Stop talking to me like I'm a child! You were there!</p>
+<p><b>SUBJECT:</b> I wasn't. I understand you're under pressure. I didn't do this, and I'll keep telling you so as long as you need to hear it.</p>
+<p class="log-note">[15:20] Det. [[██████]] stood and leaned in to within arm's length of the subject. Subject did not lean back, did not look away, did not blink more than normal. Duty officer later wrote: "He looked at us like a doctor looks at a patient."</p>
+<p><b>DET.:</b> You think this is funny?</p>
+<p><b>SUBJECT:</b> No. I think a lot of people were hurt, and I'm sorry about that. You look tired. Have you eaten today?</p>
+<p class="log-note">[15:41] Session paused. Det. [[██████]] left the room and did not return for the second half.</p>
+</div>
 
-      <div class="log">
-        <p class="log-head">FILE 0702 / SUBJECT [[██████]] / SESSION 1 OF 2 / 14:10</p>
+<div class="log">
+<p class="log-head">SESSION 2 OF 2 / DAY 2 / 09:30 / INTERVIEWERS ROTATED</p>
+<p><b>DET. [[██████]]:</b> We have your fingerprints on the doorframe.</p>
+<p><b>SUBJECT:</b> I've been in that building. Many people have. If you tell me what you found, I'll try to help.</p>
+<p class="log-note">[10:05] No fingerprints had been recovered. Detective was testing a bluff. Subject's response: <b class="ink">"Then I hope you find what you're looking for."</b></p>
+<p class="log-note">[11:12] Second interviewer raised his voice and slammed the table. Subject flinched once, apologized for flinching, and resumed the same account word for word.</p>
+<p class="log-note log-final">Detective's closing summary: "Three interviewers. Eight hours of questioning in total. He never contradicted himself, never got angry, never asked for a lawyer. By the second day, it was the room that was exhausted, not him. I do not think he believed our questions mattered."</p>
+</div>
 
-        <p><b>DET. [[██████]]:</b> Where were you on the night of the fire?</p>
-        <p><b>SUBJECT:</b> At home. I've told you that, but I'm happy to say it again. I made dinner, I read for a while, and I went to bed at about eleven.</p>
-        <p><b>DET.:</b> Nobody saw you.</p>
-        <p><b>SUBJECT:</b> No. I live alone. I know that makes it harder for you, and I'm sorry for that.</p>
+<div class="log">
+<p class="log-head">FILE 0718 / SUBJECT [[██████]] / SESSION 1 OF 3 / 10:00</p>
+<p><b>DET. [[██████]]:</b> Tell me about the last time you were at the school after hours.</p>
+<p><b>SUBJECT:</b> <i>(quietly)</i> It was a Thursday. I stayed late to grade papers. I'm sorry, I'm just... I keep thinking about those children.</p>
+<p><b>DET.:</b> Which children?</p>
+<p><b>SUBJECT:</b> All of them. Every one of them.</p>
+<p class="log-note">[10:24] Subject began to cry. No sound at first, then a small break in the voice. Tears continued for eleven minutes. Interviewer offered tissues. Subject thanked him and apologized for "making this harder."</p>
+<p><b>DET.:</b> You're crying very easily.</p>
+<p><b>SUBJECT:</b> I've had a lot to carry this year. I'm sorry. I know how it must look.</p>
+<p class="log-note">[10:51] Det. [[██████]] raised his voice and accused the subject of acting. Subject covered her mouth, nodded, and said, "I understand why you'd think that."</p>
+</div>
 
-        <p class="log-note">[14:52] Det. [[██████]] raised his voice. Subject remained seated, hands visible on table, tone unchanged.</p>
+<div class="log">
+<p class="log-head">SESSION 2 OF 3 / 15:30 / SAME DAY</p>
+<p><b>DET. [[██████]]:</b> <i>(shouting)</i> Stop it! Stop crying! Answer the question!</p>
+<p><b>SUBJECT:</b> I'm trying. I want to help you. I really do.</p>
+<p class="log-note">[15:44] Interviewer stood and moved to within arm's reach. Subject lowered her gaze, her shoulders shook, and she whispered, "Please don't be angry with me." Observing officer behind the glass wrote: <b class="ink">"I felt like I was the one who had done something wrong."</b></p>
+<p class="log-note">[16:10] Subject asked if the interviewer's family was well. Interviewer ended the session.</p>
+</div>
 
-        <p><b>DET.:</b> <i>(shouting)</i> Stop talking to me like I'm a child! You were there!</p>
-        <p><b>SUBJECT:</b> I wasn't. I understand you're under pressure. I didn't do this, and I'll keep telling you so as long as you need to hear it.</p>
+<div class="log">
+<p class="log-head">SESSION 3 OF 3 / DAY 2 / 09:00 / NEW INTERVIEWER</p>
+<p><b>DET. [[██████]]:</b> Your counselor is Dr. [[██████]], correct?</p>
+<p><b>SUBJECT:</b> Yes. She's been wonderful. I couldn't have gotten through this without her.</p>
+<p class="log-note">[09:40] Dr. [[██████]] was contacted by phone. She stated she had never treated the subject, nor met her. Her appointment records contained no such entry.</p>
+<p class="log-note">[09:55] Interviewer confronted the subject with the discrepancy. Subject paused for two seconds, then smiled warmly and said: <b class="ink">"Perhaps I misremembered her name. Grief does that."</b></p>
+<p class="log-note">[10:30] Session ended. Audio of all three sessions was later found blank on playback. Written notes were consistent across all examiners.</p>
+<p class="log-note log-final">Closing note from the final interviewer: "Five hours total. She cried on cue, stopped on cue, and never once forgot to look sad. When I told her she could go, she thanked me and squeezed my hand. I don't know if she was lying. I don't know if I would be able to tell."</p>
+</div>
+</section>
+</div>
 
-        <p class="log-note">[15:20] Det. [[██████]] stood and leaned in to within arm's length of the subject. Subject did not lean back, did not look away, did not blink more than normal. Duty officer later wrote: "He looked at us like a doctor looks at a patient."</p>
+<div id="lock" class="lock-overlay" hidden role="dialog" aria-modal="true">
+<div class="lock-box">
+<p>This is a preview of our notes. Verify to have full access to our work and plans.</p>
+<button id="lock-close">Return</button>
+</div>
+</div>
 
-        <p><b>DET.:</b> You think this is funny?</p>
-        <p><b>SUBJECT:</b> No. I think a lot of people were hurt, and I'm sorry about that. You look tired. Have you eaten today?</p>
-
-        <p class="log-note">[15:41] Session paused. Det. [[██████]] left the room and did not return for the second half.</p>
-      </div>
-
-      <div class="log">
-        <p class="log-head">SESSION 2 OF 2 / DAY 2 / 09:30 / INTERVIEWERS ROTATED</p>
-
-        <p><b>DET. [[██████]]:</b> We have your fingerprints on the doorframe.</p>
-        <p><b>SUBJECT:</b> I've been in that building. Many people have. If you tell me what you found, I'll try to help.</p>
-
-        <p class="log-note">[10:05] No fingerprints had been recovered. Detective was testing a bluff. Subject's response: <b class="ink">"Then I hope you find what you're looking for."</b></p>
-
-        <p class="log-note">[11:12] Second interviewer raised his voice and slammed the table. Subject flinched once, apologized for flinching, and resumed the same account word for word.</p>
-
-        <p class="log-note log-final">Detective's closing summary: "Three interviewers. Twelve hours of questioning in total. He never contradicted himself, never got angry, never asked for a lawyer. By the second day, it was the room that was exhausted, not him. I do not think he believed our questions mattered."</p>
-      </div>
-
-      <div class="log">
-        <p class="log-head">FILE 0718 / SUBJECT [[██████]] / SESSION 1 OF 3 / 10:00</p>
-        <p><b>DET. [[██████]]:</b> Tell me about the last time you were at the school after hours.</p>
-        <p><b>SUBJECT:</b> <i>(quietly)</i> It was a Thursday. I stayed late to grade papers. I'm sorry, I'm just... I keep thinking about those children.</p>
-        <p><b>DET.:</b> Which children?</p>
-        <p><b>SUBJECT:</b> All of them. Every one of them.</p>
-        <p class="log-note">[10:24] Subject began to cry. No sound at first, then a small break in the voice. Tears continued for eleven minutes. Interviewer offered tissues. Subject thanked him and apologized for "making this harder."</p>
-        <p><b>DET.:</b> You're crying very easily.</p>
-        <p><b>SUBJECT:</b> I've had a lot to carry this year. I'm sorry. I know how it must look.</p>
-        <p class="log-note">[10:51] Det. [[██████]] raised his voice and accused the subject of acting. Subject covered her mouth, nodded, and said, "I understand why you'd think that."</p>
-      </div>
-
-      <div class="log">
-        <p class="log-head">SESSION 2 OF 3 / 15:30 / SAME DAY</p>
-        <p><b>DET. [[██████]]:</b> <i>(shouting)</i> Stop it! Stop crying! Answer the question!</p>
-        <p><b>SUBJECT:</b> I'm trying. I want to help you. I really do.</p>
-        <p class="log-note">[15:44] Interviewer stood and moved to within arm's reach. Subject lowered her gaze, her shoulders shook, and she whispered, "Please don't be angry with me." Observing officer behind the glass wrote: <b class="ink">"I felt like I was the one who had done something wrong."</b></p>
-        <p class="log-note">[16:10] Subject asked if the interviewer's family was well. Interviewer ended the session.</p>
-      </div>
-
-      <div class="log">
-        <p class="log-head">SESSION 3 OF 3 / DAY 2 / 09:00 / NEW INTERVIEWER</p>
-        <p><b>DET. [[██████]]:</b> Your counselor is Dr. [[██████]], correct?</p>
-        <p><b>SUBJECT:</b> Yes. She's been wonderful. I couldn't have gotten through this without her.</p>
-        <p class="log-note">[09:40] Dr. [[██████]] was contacted by phone. She stated she had never treated the subject, nor met her. Her appointment records contained no such entry.</p>
-        <p class="log-note">[09:55] Interviewer confronted the subject with the discrepancy. Subject paused for two seconds, then smiled warmly and said: <b class="ink">"Perhaps I misremembered her name. Grief does that."</b></p>
-        <p class="log-note">[10:30] Session ended. Audio of all three sessions was later found blank on playback. Written notes were consistent across all examiners.</p>
-        <p class="log-note log-final">Closing note from the final interviewer: "Five hours total. She cried on cue, stopped on cue, and never once forgot to look sad. When I told her she could go, she thanked me and squeezed my hand. I don't know if she was lying. I don't know if I would be able to tell."</p>
-      </div>
-    </section>
-  </div>
-
-  <div id="lock" class="lock-overlay" hidden role="dialog" aria-modal="true">
-    <div class="lock-box">
-      <p>This is a preview of our notes. Verify to have full access to our work and plans.</p>
-      <button id="lock-close">Return</button>
-    </div>
-  </div>
-
-  <script>
-    const redactText = el => {
-      el.innerHTML = el.innerHTML.replace(/\[\[(.+?)\]\]/g, '<span class="redact">$1</span>');
-    };
-
-    const lock = document.getElementById('lock');
-
-    document.querySelectorAll('.item, .arch-item').forEach(el => {
-      redactText(el);
-      el.addEventListener('click', () => { lock.hidden = false; });
-    });
-
-    document.querySelectorAll('.log, .note-center').forEach(redactText);
-
-    document.getElementById('lock-close').addEventListener('click', () => { lock.hidden = true; });
-    lock.addEventListener('click', e => { if (e.target === lock) lock.hidden = true; });
-  </script>
+<script>
+const redactText=el=>{el.innerHTML=el.innerHTML.replace(/\[\[(.+?)\]\]/g,'<span class="redact">$1</span>')};
+const lock=document.getElementById('lock');
+document.querySelectorAll('.item,.arch-item').forEach(el=>{redactText(el);el.addEventListener('click',()=>{lock.hidden=false})});
+document.querySelectorAll('.log,.note-center,.arch-note').forEach(redactText);
+document.getElementById('lock-close').addEventListener('click',()=>{lock.hidden=true});
+lock.addEventListener('click',e=>{if(e.target===lock)lock.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lock.hidden=true});
+</script>
 </body>
 </html>
