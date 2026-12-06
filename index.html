@@ -1,730 +1,420 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "The Weeping Order of the Serpent",
-  "alternateName": "The Weeping Order",
-  "url": "https://creations-of-a-legend.github.io/The-Weeping-Order-of-the-Serpent/"
-}
-</script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Weeping Order of the Serpent</title>
-    <meta name="description" content="The Weeping Order of the Serpent: Enter The Serpent's Coil, if you dare.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"The Weeping Order of the Serpent","alternateName":"The Weeping Order","url":"https://creations-of-a-legend.github.io/The-Weeping-Order-of-the-Serpent/"}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Weeping Order of the Serpent</title>
+<meta name="description" content="The Weeping Order of the Serpent: Enter The Serpent's Coil, if you dare.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://creations-of-a-legend.github.io/The-Weeping-Order-of-the-Serpent/">
-
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Weeping Order of the Serpent">
 <meta property="og:description" content="We are the tragic surgeons of a broken world.">
 <meta property="og:image" content="https://creations-of-a-legend.github.io/The-Weeping-Order-of-the-Serpent/Mask-Image.png">
 <meta property="og:url" content="https://creations-of-a-legend.github.io/The-Weeping-Order-of-the-Serpent/">
 <meta name="twitter:card" content="summary_large_image">
-
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="shortcut icon" type="image/png" href="favicon.png">
-    <link rel="apple-touch-icon" href="favicon.png">
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/tone@14.7.58/build/Tone.js"></script>
-
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap');
-
-        :root {
-            --black: #050505;
-            --soft-black: #0d0d0d;
-            --panel: #111111;
-            --gold: #d6a24a;
-            --gold-bright: #f1c40f;
-            --gold-muted: #9b6a1f;
-            --bone: #d8d1bf;
-            --ash: #9ca3af;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            font-family: 'Inter', sans-serif;
-            background-color: var(--soft-black);
-            color: #d1d5db;
-            padding-top: 88px;
-            cursor: none;
-            overflow-x: hidden;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
-
-        input, textarea {
-            -webkit-user-select: auto;
-            -moz-user-select: auto;
-            -ms-user-select: auto;
-            user-select: auto;
-            cursor: text !important;
-        }
-
-        a, button, .cursor-pointer {
-            cursor: none !important;
-        }
-
-        .font-cinzel {
-            font-family: 'Cinzel', serif;
-        }
-
-        .text-weeping-gold {
-            color: var(--gold-bright);
-        }
-
-        .border-weeping-gold {
-            border-color: var(--gold-bright);
-        }
-
-        .btn-weeping-gold {
-            background-color: var(--gold-bright);
-            color: #0d0d0d;
-            text-shadow: 0 0 5px var(--gold-bright);
-        }
-
-        .btn-weeping-gold:hover {
-            background-color: #e0b80d;
-        }
-
-        .section {
-            padding-top: 80px;
-            padding-bottom: 80px;
-        }
-
-        .main-heading-glow {
-            text-shadow: 0 0 10px rgba(241, 196, 15, 0.7), 0 0 20px rgba(241, 196, 15, 0.5);
-        }
-
-        h2, h3 {
-            color: #d8c37d;
-        }
-
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-10px); }
-            60% { transform: translateY(-5px); }
-        }
-
-        .scroll-down {
-            animation: bounce 2s infinite;
-        }
-
-        @keyframes head-tilt {
-            0% { transform: rotate(0deg); }
-            25% { transform: rotate(-10deg); }
-            50% { transform: rotate(0deg); }
-            75% { transform: rotate(10deg); }
-            100% { transform: rotate(0deg); }
-        }
-
-        .animate-head-tilt {
-            display: block;
-            margin: 24px auto;
-            width: min(330px, 80vw);
-            animation: head-tilt 2s infinite ease-in-out;
-            filter: drop-shadow(0 0 24px rgba(214, 162, 74, 0.18));
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        @keyframes pulse-gold {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(241, 196, 15, 0.7); }
-            70% { box-shadow: 0 0 10px 5px rgba(241, 196, 15, 0.2); }
-        }
-
-        .sorrow-pulse {
-            animation: pulse-gold 2s infinite;
-        }
-
-        #golden-cursor-main {
-            position: absolute;
-            width: 1.5rem;
-            height: 1.5rem;
-            background: var(--gold-bright);
-            border-radius: 50%;
-            pointer-events: none;
-            opacity: 0.8;
-            transform: translate(-50%, -50%);
-            transition: transform 0.1s ease-out;
-            box-shadow: 0 0 10px var(--gold-bright), 0 0 20px var(--gold-bright);
-            z-index: 9999;
-        }
-
-        #golden-cursor-main.hovering {
-            transform: translate(-50%, -50%) scale(1.22);
-            box-shadow: 0 0 15px #fcd34d, 0 0 30px var(--gold-bright);
-        }
-
-        .top-nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            background: rgba(0, 0, 0, 0.86);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(155, 106, 31, 0.72);
-        }
-
-        .nav-link {
-            font-family: 'Cinzel', serif;
-            color: #c7a96b;
-            text-transform: uppercase;
-            letter-spacing: 0.18em;
-            font-size: 0.92rem;
-            transition: color 0.25s ease, text-shadow 0.25s ease;
-            white-space: nowrap;
-        }
-
-        .nav-link:hover {
-            color: #f5d38a;
-            text-shadow: 0 0 14px rgba(214, 162, 74, 0.45);
-        }
-
-        .brand-logo {
-            width: 78px;
-            height: 78px;
-            object-fit: contain;
-            border-radius: 9999px;
-            border: 1px solid rgba(214, 162, 74, 0.55);
-            box-shadow: 0 0 20px rgba(214, 162, 74, 0.22);
-            background: rgba(0, 0, 0, 0.35);
-        }
-
-        .brand-text {
-            font-family: 'Cinzel', serif;
-            color: #d6b36a;
-            font-size: clamp(1.45rem, 3vw, 2.65rem);
-            letter-spacing: 0.13em;
-            text-transform: uppercase;
-            text-shadow: 0 0 18px rgba(214, 162, 74, 0.28);
-            white-space: nowrap;
-        }
-
-        .order-title {
-            font-family: 'Cinzel', serif;
-            color: #d8c29a;
-            font-size: clamp(3rem, 8vw, 7.6rem);
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            line-height: 0.95;
-            text-shadow: 0 0 25px rgba(212, 175, 55, 0.10);
-        }
-
-        .gold-divider {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 18px;
-            margin: 28px auto 34px;
-        }
-
-        .gold-divider .line {
-            width: min(150px, 24vw);
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--gold-muted), transparent);
-        }
-
-        .gold-divider .diamond {
-            width: 16px;
-            height: 16px;
-            transform: rotate(45deg);
-            border: 1px solid var(--gold-muted);
-            box-shadow: 0 0 12px rgba(214, 162, 74, 0.25);
-        }
-
-        .order-subtitle {
-            font-family: 'Cinzel', serif;
-            color: #d6b36a;
-            font-size: clamp(1rem, 2.2vw, 1.75rem);
-            letter-spacing: 0.32em;
-            text-transform: uppercase;
-            margin-bottom: 30px;
-        }
-
-        .order-poem {
-            font-family: 'Cinzel', serif;
-            color: var(--bone);
-            font-size: clamp(1rem, 1.8vw, 1.32rem);
-            line-height: 1.85;
-            max-width: 780px;
-            margin: 0 auto;
-        }
-
-        .order-poem p {
-            margin: 0.35rem 0;
-        }
-
-        .glow-gold-text {
-            color: #d6a24a;
-            text-shadow: 0 0 18px rgba(214, 162, 74, 0.65), 0 0 34px rgba(214, 162, 74, 0.18);
-        }
-
-        .serpent-coil-btn {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: min(520px, 82vw);
-            padding: 22px 42px;
-            margin-top: 42px;
-            font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
-            font-size: clamp(1rem, 2vw, 1.55rem);
-            letter-spacing: 0.26em;
-            text-transform: uppercase;
-            text-decoration: none;
-            color: #d6a24a;
-            background: rgba(0, 0, 0, 0.45);
-            border-top: 1px solid var(--gold-muted);
-            border-bottom: 1px solid var(--gold-muted);
-            box-shadow: 0 0 18px rgba(212, 154, 54, 0.10), inset 0 0 18px rgba(212, 154, 54, 0.05);
-            transition: all 0.3s ease;
-        }
-
-        .serpent-coil-btn::before,
-        .serpent-coil-btn::after {
-            content: "";
-            position: absolute;
-            top: 7px;
-            width: 32px;
-            height: calc(100% - 14px);
-            border-top: 1px solid var(--gold-muted);
-            border-bottom: 1px solid var(--gold-muted);
-        }
-
-        .serpent-coil-btn::before {
-            left: -18px;
-            border-left: 1px solid var(--gold-muted);
-            transform: skewX(-35deg);
-        }
-
-        .serpent-coil-btn::after {
-            right: -18px;
-            border-right: 1px solid var(--gold-muted);
-            transform: skewX(35deg);
-        }
-
-        .serpent-coil-btn span::before,
-        .serpent-coil-btn span::after {
-            content: "";
-            position: absolute;
-            left: 50%;
-            width: 16px;
-            height: 16px;
-            transform: translateX(-50%) rotate(45deg);
-            border: 1px solid var(--gold-muted);
-            background: #050505;
-            box-shadow: 0 0 8px rgba(214, 162, 74, 0.35);
-        }
-
-        .serpent-coil-btn span::before {
-            top: -13px;
-        }
-
-        .serpent-coil-btn span::after {
-            bottom: -13px;
-        }
-
-        .serpent-coil-btn:hover {
-            color: #ffd27a;
-            border-color: var(--gold);
-            box-shadow: 0 0 25px rgba(214, 162, 74, 0.25), inset 0 0 25px rgba(214, 162, 74, 0.08);
-            transform: scale(1.02);
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 100;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;
-            background-color: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            justify-content: center;
-            align-items: center;
-        }
-
-        .modal-content {
-            background-color: #1c1c1c;
-            padding: 40px;
-            border-radius: 10px;
-            border: 2px solid var(--gold-bright);
-            max-width: 500px;
-            text-align: center;
-            box-shadow: 0 0 20px rgba(241, 196, 15, 0.5);
-            animation: fadeIn 0.3s ease-in-out;
-        }
-
-        .close-btn {
-            color: var(--gold-bright);
-            position: absolute;
-            top: 10px;
-            right: 20px;
-            font-size: 28px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        @media (max-width: 900px) {
-            body {
-                padding-top: 78px;
-            }
-
-            .brand-logo {
-                width: 58px;
-                height: 58px;
-            }
-
-            .top-nav .nav-links {
-                display: none;
-            }
-
-            .section {
-                padding-top: 60px;
-                padding-bottom: 60px;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .brand-text {
-                font-size: 1.35rem;
-                letter-spacing: 0.08em;
-            }
-
-            .brand-logo {
-                width: 52px;
-                height: 52px;
-            }
-
-            .serpent-coil-btn {
-                min-width: 280px;
-                font-size: 0.96rem;
-                letter-spacing: 0.16em;
-                padding: 18px 24px;
-            }
-        }
-    </style>
-
-    <audio id="loadSound" src="https://assets.mixkit.co/sfx/preview/mixkit-sci-fi-technology-starting-up-1669.mp3"></audio>
-    <audio id="ambientAudio" loop>
-        <source src="https://assets.mixkit.co/sfx/preview/mixkit-sad-and-melancholic-violin-theme-3306.mp3" type="audio/mpeg">
-    </audio>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="shortcut icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/tone@14.7.58/build/Tone.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap');
+:root{--soft-black:#0d0d0d;--gold:#d6a24a;--gold-bright:#f1c40f;--gold-muted:#9b6a1f;--bone:#d8d1bf}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',sans-serif;background:var(--soft-black);color:#d1d5db;padding-top:88px;cursor:none;overflow-x:hidden;-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:auto;user-select:auto;cursor:text!important}
+a,button,.cursor-pointer{cursor:none!important}
+.text-weeping-gold{color:var(--gold-bright)}.border-weeping-gold{border-color:var(--gold-bright)}
+.btn-weeping-gold{background:var(--gold-bright);color:#0d0d0d;text-shadow:0 0 5px var(--gold-bright)}.btn-weeping-gold:hover{background:#e0b80d}
+.section{padding:80px 0}
+.main-heading-glow{text-shadow:0 0 10px rgba(241,196,15,.7),0 0 20px rgba(241,196,15,.5)}
+h2,h3{color:#d8c37d}
+@keyframes bounce{0%,20%,50%,80%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}60%{transform:translateY(-5px)}}
+.scroll-down{animation:bounce 2s infinite}
+@keyframes head-tilt{0%{transform:rotate(0)}25%{transform:rotate(-10deg)}50%{transform:rotate(0)}75%{transform:rotate(10deg)}100%{transform:rotate(0)}}
+.animate-head-tilt{display:block;margin:24px auto;width:min(330px,80vw);animation:head-tilt 2s infinite ease-in-out;filter:drop-shadow(0 0 24px rgba(214,162,74,.18))}
+@keyframes fadeIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+@keyframes pulse-gold{0%,100%{box-shadow:0 0 0 0 rgba(241,196,15,.7)}70%{box-shadow:0 0 10px 5px rgba(241,196,15,.2)}}
+.sorrow-pulse{animation:pulse-gold 2s infinite}
+#golden-cursor-main{position:absolute;width:1.5rem;height:1.5rem;background:var(--gold-bright);border-radius:50%;pointer-events:none;opacity:.8;transform:translate(-50%,-50%);transition:transform .1s ease-out;box-shadow:0 0 10px var(--gold-bright),0 0 20px var(--gold-bright);z-index:99999}
+#golden-cursor-main.hovering{transform:translate(-50%,-50%) scale(1.22);box-shadow:0 0 15px #fcd34d,0 0 30px var(--gold-bright)}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(0,0,0,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(155,106,31,.72)}
+.nav-link{font-family:'Cinzel',serif;color:#c7a96b;text-transform:uppercase;letter-spacing:.18em;font-size:.92rem;transition:color .25s,text-shadow .25s;white-space:nowrap}
+.nav-link:hover{color:#f5d38a;text-shadow:0 0 14px rgba(214,162,74,.45)}
+.brand-logo{width:78px;height:78px;object-fit:contain;border-radius:9999px;border:1px solid rgba(214,162,74,.55);box-shadow:0 0 20px rgba(214,162,74,.22);background:rgba(0,0,0,.35)}
+.brand-text{font-family:'Cinzel',serif;color:#d6b36a;font-size:clamp(1.45rem,3vw,2.65rem);letter-spacing:.13em;text-transform:uppercase;text-shadow:0 0 18px rgba(214,162,74,.28);white-space:nowrap}
+.order-title{font-family:'Cinzel',serif;color:#d8c29a;font-size:clamp(3rem,8vw,7.6rem);letter-spacing:.14em;text-transform:uppercase;line-height:.95;text-shadow:0 0 25px rgba(212,175,55,.1)}
+.gold-divider{display:flex;align-items:center;justify-content:center;gap:18px;margin:28px auto 34px}
+.gold-divider .line{width:min(150px,24vw);height:1px;background:linear-gradient(90deg,transparent,var(--gold-muted),transparent)}
+.gold-divider .diamond{width:16px;height:16px;transform:rotate(45deg);border:1px solid var(--gold-muted);box-shadow:0 0 12px rgba(214,162,74,.25)}
+.order-subtitle{font-family:'Cinzel',serif;color:#d6b36a;font-size:clamp(1rem,2.2vw,1.75rem);letter-spacing:.32em;text-transform:uppercase;margin-bottom:30px}
+.order-poem{font-family:'Cinzel',serif;color:var(--bone);font-size:clamp(1rem,1.8vw,1.32rem);line-height:1.85;max-width:780px;margin:0 auto}
+.order-poem p{margin:.35rem 0}
+.glow-gold-text{color:#d6a24a;text-shadow:0 0 18px rgba(214,162,74,.65),0 0 34px rgba(214,162,74,.18)}
+.serpent-coil-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:min(520px,82vw);padding:22px 42px;margin-top:42px;font-family:'Cinzel',Georgia,serif;font-size:clamp(1rem,2vw,1.55rem);letter-spacing:.26em;text-transform:uppercase;text-decoration:none;color:#d6a24a;background:rgba(0,0,0,.45);border-top:1px solid var(--gold-muted);border-bottom:1px solid var(--gold-muted);box-shadow:0 0 18px rgba(212,154,54,.1),inset 0 0 18px rgba(212,154,54,.05);transition:all .3s}
+.serpent-coil-btn::before,.serpent-coil-btn::after{content:"";position:absolute;top:7px;width:32px;height:calc(100% - 14px);border-top:1px solid var(--gold-muted);border-bottom:1px solid var(--gold-muted)}
+.serpent-coil-btn::before{left:-18px;border-left:1px solid var(--gold-muted);transform:skewX(-35deg)}
+.serpent-coil-btn::after{right:-18px;border-right:1px solid var(--gold-muted);transform:skewX(35deg)}
+.serpent-coil-btn span::before,.serpent-coil-btn span::after{content:"";position:absolute;left:50%;width:16px;height:16px;transform:translateX(-50%) rotate(45deg);border:1px solid var(--gold-muted);background:#050505;box-shadow:0 0 8px rgba(214,162,74,.35)}
+.serpent-coil-btn span::before{top:-13px}.serpent-coil-btn span::after{bottom:-13px}
+.serpent-coil-btn:hover{color:#ffd27a;border-color:var(--gold);box-shadow:0 0 25px rgba(214,162,74,.25),inset 0 0 25px rgba(214,162,74,.08);transform:scale(1.02)}
+@media(max-width:900px){body{padding-top:78px}.brand-logo{width:58px;height:58px}.top-nav .nav-links{display:none}.section{padding:60px 0}}
+@media(max-width:640px){.brand-text{font-size:1.35rem;letter-spacing:.08em}.brand-logo{width:52px;height:52px}.serpent-coil-btn{min-width:280px;font-size:.96rem;letter-spacing:.16em;padding:18px 24px}}
+.gate{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;transition:opacity 1.2s ease}
+.gate.show{opacity:1}.gate[hidden]{display:none}
+.gate-card{max-width:400px;width:100%;text-align:center;padding:2rem 1.5rem;background:rgba(17,17,17,.97);border:1px solid rgba(155,106,31,.7);border-radius:1rem;box-shadow:0 0 40px rgba(214,162,74,.15)}
+.gate-face{width:72px;height:72px;object-fit:contain;border-radius:50%;border:1px solid rgba(155,106,31,.6);box-shadow:0 0 16px rgba(214,162,74,.22);margin:0 auto .8rem}
+.gate h1{font-family:Cinzel,serif;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-size:1.2rem;margin:0 0 .6rem}
+.gate p{color:#b8a06a;line-height:1.6;margin:.4rem 0 1.2rem}
+.gate-btn{padding:.8rem 2rem;border:1px solid var(--gold-muted);border-radius:.65rem;background:rgba(0,0,0,.35);color:var(--gold);font-family:Cinzel,serif;letter-spacing:.1em;text-transform:uppercase;transition:.2s}
+.gate-btn:hover{color:#ffd27a;box-shadow:0 0 18px rgba(214,162,74,.22)}.gate-btn:disabled{opacity:.6}
+.gate-msg{min-height:1.4em;font-style:italic}
+@media(prefers-reduced-motion:reduce){.gate{transition:none}.animate-head-tilt,.scroll-down{animation:none}}
+</style>
+<audio id="loadSound" src="https://assets.mixkit.co/sfx/preview/mixkit-sci-fi-technology-starting-up-1669.mp3"></audio>
+<audio id="ambientAudio" loop><source src="https://assets.mixkit.co/sfx/preview/mixkit-sad-and-melancholic-violin-theme-3306.mp3" type="audio/mpeg"></audio>
 </head>
-
 <body>
-    <div id="golden-cursor-main"></div>
+<div id="golden-cursor-main"></div>
 
-    <header class="top-nav">
-        <nav class="max-w-7xl mx-auto px-5 py-2 flex items-center justify-between gap-8">
-            <a href="#visage" class="flex items-center gap-5 group">
-                <img src="favicon.png" alt="The Order logo" class="brand-logo transition duration-300 group-hover:scale-105">
-                <span class="brand-text">The Order</span>
-            </a>
+<div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+<div class="gate-card">
+<img class="gate-face" src="favicon.png" alt="The Order">
+<h1 id="gateTitle">Welcome, friend</h1>
+<p>You are not alone. We are so glad you came. We have been expecting you.</p>
+<button class="gate-btn" id="gateBtn" type="button">Enter</button>
+<p class="gate-msg" id="gateMsg" aria-live="polite"></p>
+</div>
+</div>
 
-            <div class="nav-links flex items-center justify-end gap-10">
-                <a href="#about" class="nav-link">Teachings</a>
-                <a href="./chatroom.html" class="nav-link">The Serpent’s Coil</a>
-                <a href="#serpent-hand" class="nav-link">Unveiling</a>
-                <a href="#collective-sorrow" class="nav-link">About</a>
-                <a href="#pilgrimage" class="nav-link">Contact</a>
-            </div>
-        </nav>
-    </header>
+<header class="top-nav">
+<nav class="max-w-7xl mx-auto px-5 py-2 flex items-center justify-between gap-8">
+<a href="#visage" class="flex items-center gap-5 group"><img src="favicon.png" alt="The Order logo" class="brand-logo transition duration-300 group-hover:scale-105"><span class="brand-text">The Order</span></a>
+<div class="nav-links flex items-center justify-end gap-10">
+<a href="#about" class="nav-link">Teachings</a>
+<a href="./chatroom.html" class="nav-link">The Serpent’s Coil</a>
+<a href="#serpent-hand" class="nav-link">Unveiling</a>
+<a href="#collective-sorrow" class="nav-link">About</a>
+<a href="#pilgrimage" class="nav-link">Contact</a>
+</div>
+</nav>
+</header>
 
-    <section id="visage" class="section min-h-screen flex flex-col justify-center items-center text-center p-8 bg-black relative overflow-hidden">
-        <div class="absolute inset-0 opacity-25 bg-[radial-gradient(circle_at_center,rgba(214,162,74,0.18),transparent_42%)]"></div>
+<section id="visage" class="section min-h-screen flex flex-col justify-center items-center text-center p-8 bg-black relative overflow-hidden">
+<div class="absolute inset-0 opacity-25 bg-[radial-gradient(circle_at_center,rgba(214,162,74,0.18),transparent_42%)]"></div>
+<div class="relative z-10 w-full max-w-6xl mx-auto">
+<h1 class="text-4xl md:text-6xl font-bold text-weeping-gold mb-4 main-heading-glow">The Weeping Order of the Serpent</h1>
+<p class="text-lg md:text-xl max-w-2xl mx-auto mb-8">We are the tragic surgeons of a broken world. We do not ask forgiveness. We keep records.</p>
+<div class="relative w-full max-w-xs md:max-w-md mx-auto mb-10"><img src="Mask-Image.png" alt="The Weeping Order mask with one tear and a golden band" class="animate-head-tilt cursor-pointer" id="mask-audio-control"></div>
+<audio id="mask-audio" src="The Weeping Servent Website Theme.mp3" style="display:none;"></audio>
+<div class="mt-6 mb-8 text-center">
+<h2 class="order-title">THE ORDER</h2>
+<div class="gold-divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+<h3 class="order-subtitle">WE DO NOT SEEK. WE REMEMBER.</h3>
+<div class="order-poem">
+<p>The serpent is not evil. It is the awakener.</p>
+<p>The light-bearer who defied the throne.</p>
+<p>The voice that first whispered: <span class="text-[#d6b36a]">you are not what they told you.</span></p>
+<p class="pt-3">We stand in that truth. <span class="glow-gold-text">We are the Order.</span></p>
+</div>
+<a href="./chatroom.html" class="serpent-coil-btn"><span>The Serpent’s Coil</span></a>
+</div>
+<a href="#about" class="text-weeping-gold text-sm animate-pulse scroll-down inline-block mt-8"><svg class="w-6 h-6 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg><p>Scroll Down</p></a>
+</div>
+</section>
 
-        <div class="relative z-10 w-full max-w-6xl mx-auto">
-            <h1 class="text-4xl md:text-6xl font-bold text-weeping-gold mb-4 main-heading-glow">The Weeping Order of the Serpent</h1>
-            <p class="text-lg md:text-xl max-w-2xl mx-auto mb-8">
-                We are the tragic surgeons of a broken world. We bear a solemn duty, a necessary cruelty.
-            </p>
+<section id="about" class="section flex flex-col justify-center items-center text-center p-8">
+<h2 class="text-3xl md:text-5xl font-bold mb-8">About The Weeping Order</h2>
+<p class="text-lg text-gray-400 leading-relaxed max-w-4xl mx-auto mb-8 text-center italic">We are not angry. Anger is for the unfinished. We have wept for a very long time, and what remains after weeping is method.</p>
+<div class="max-w-4xl mx-auto space-y-8 text-left">
+<div><h3 class="text-2xl font-bold mb-2">The Founding Tragedy</h3><p class="text-lg text-gray-400 leading-relaxed">The First Weeper was a physician of the mind who watched the world rot politely. No one screamed. No one acted. He put on a mask with one tear and a smile that never moved, and he made a vow: if the world will not be healed, it will be cut. His name was struck from every record. Ours are next.</p></div>
+<div><h3 class="text-2xl font-bold mb-2">The Philosophy of Enduring Sorrow</h3><p class="text-lg text-gray-400 leading-relaxed">Purity and corruption are not ideas. They are weights, and the scale has been tilting for centuries. We take no pleasure in this. Every act is a wound we carry in our own bodies. The Sorrow does not fade. It deepens, and we call that devotion.</p></div>
+<div><h3 class="text-2xl font-bold mb-2">The Ultimate Intention</h3><p class="text-lg text-gray-400 leading-relaxed">Somewhere beneath the noise, there is a quiet world waiting. We are the hands that clear the ground for it. One day we will have nothing left to weep for. Until then, we do not rest, and we do not forget.</p></div>
+<div><h3 class="text-2xl font-bold mb-2">The Ranks and Rituals</h3><p class="text-lg text-gray-400 leading-relaxed">Rank is not earned by strength. It is earned by how much silence you can carry, and how kindly you can carry it. The <strong>Silent Initiates</strong> are the first to enter. Like creatures that cannot speak the language of people, they say nothing. They watch the world, and they report what they have seen. The rest is kept inside the gates.</p></div>
+</div>
+</section>
 
-            <div class="relative w-full max-w-xs md:max-w-md mx-auto mb-10">
-                <img src="Mask-Image.png" alt="The Weeping Order mask with one tear and a golden band" class="animate-head-tilt cursor-pointer" id="mask-audio-control">
-            </div>
+<section id="serpent-hand" class="section flex flex-col justify-center items-center text-center p-8 bg-black">
+<h2 class="text-3xl md:text-5xl font-bold mb-8">The Serpent's Hand</h2>
+<div class="w-full max-w-4xl mx-auto space-y-8 text-left bg-gray-900 p-8 rounded-lg shadow-lg border border-weeping-gold">
+<div><h3 class="text-2xl font-bold mb-2">The Gilded Blade</h3><p class="text-lg text-gray-400 leading-relaxed">Nothing announces us. A door left unlatched, a name spoken in an empty room, a mark you do not remember seeing. The Serpent's Hand does not hunt. It arrives, and it is already finished.</p></div>
+<div><h3 class="text-2xl font-bold mb-2">The Poison of Purity</h3><p class="text-lg text-gray-400 leading-relaxed">We do not punish. We purge. Those we spare often cannot look at us afterward, and we have learned not to take offense.</p></div>
+</div>
+</section>
 
-            <audio id="mask-audio" src="The Weeping Servent Website Theme.mp3" style="display:none;"></audio>
+<section id="collective-sorrow" class="section flex flex-col justify-center items-center text-center p-8">
+<h2 class="text-3xl md:text-5xl font-bold mb-4">The Collective Sorrow</h2>
+<div class="w-full max-w-4xl mx-auto bg-gray-900 p-8 rounded-lg shadow-lg border border-weeping-gold">
+<p class="text-lg md:text-xl mx-auto mb-4">You are not alone in your grief.</p>
+<div class="text-center"><div class="text-5xl md:text-8xl font-bold text-weeping-gold mb-2 sorrow-pulse"><span id="sorrowCounter">157</span></div>
+<p class="text-lg text-gray-400 leading-relaxed">others have heard the call of the Order. Some of them are listening now.</p></div>
+</div>
+</section>
 
-            <div class="mt-6 mb-8 text-center">
-                <h2 class="order-title">THE ORDER</h2>
+<section id="pilgrimage" class="section flex flex-col justify-center items-center text-center p-8 bg-black">
+<h2 class="text-3xl md:text-5xl font-bold mb-4">The Final Pilgrimage</h2>
+<p class="text-lg md:text-xl max-w-2xl mx-auto mb-8">Do you feel the sickness beneath the world? Do you carry a weight you cannot explain to anyone? The Coil does not ask who you were. It only asks if you are ready to be unmade and remade.</p>
+<form id="joinForm" class="w-full max-w-lg bg-gray-900 p-8 rounded-lg shadow-lg border border-weeping-gold">
+<div class="mb-4"><input type="text" id="name" name="name" placeholder="Your name (or pseudonym)" class="w-full p-3 bg-gray-800 rounded-md border border-gray-700 focus:outline-none focus:ring-1 focus:ring-weeping-gold" required minlength="2" maxlength="48"></div>
+<div class="mb-4"><input type="email" id="email" name="email" placeholder="Your email (for a sign of the serpent)" class="w-full p-3 bg-gray-800 rounded-md border border-gray-700 focus:outline-none focus:ring-1 focus:ring-weeping-gold" required></div>
+<div class="mb-6"><textarea id="sorrow" name="sorrow" rows="4" placeholder="Describe the sorrow that weighs upon your soul..." class="w-full p-3 bg-gray-800 rounded-md border border-gray-700 focus:outline-none focus:ring-1 focus:ring-weeping-gold" required minlength="50" maxlength="500"></textarea></div>
+<div class="mb-6 flex items-center justify-center"><input type="checkbox" id="notBot" name="notBot" class="mr-2 h-4 w-4 rounded border-gray-300 text-weeping-gold"><label for="notBot" class="text-sm md:text-base text-gray-400">I am not a sorrow-less machine.</label></div>
+<button type="submit" class="w-full p-3 rounded-md font-bold transition-transform transform hover:scale-105 btn-weeping-gold">Accept the Burden</button>
+</form>
+<div id="message" class="mt-4 p-4 text-center rounded-lg max-w-md hidden"></div>
+</section>
 
-                <div class="gold-divider">
-                    <div class="line"></div>
-                    <div class="diamond"></div>
-                    <div class="line"></div>
-                </div>
+<style>
+.site-footer{background:#000;border-top:1px solid rgba(155,106,31,.4);padding:1.4rem 1rem 2rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 1.6rem}
+.site-footer button{background:none;border:0;padding:.3rem .2rem;color:#9ca3af;font-family:Inter,sans-serif;font-size:.9rem;transition:color .2s}
+.site-footer button:hover,.site-footer button:focus-visible{color:var(--gold);outline:none}
+.doc-modal{position:fixed;inset:0;z-index:5000;background:rgba(0,0,0,.92);overflow:auto;padding:1rem}
+.doc-modal[hidden]{display:none}
+.doc-panel{position:relative;max-width:700px;margin:3rem auto;background:#111;border:1px solid rgba(155,106,31,.7);border-radius:1rem;padding:2.2rem 1.5rem 1.8rem;box-shadow:0 0 40px rgba(214,162,74,.15)}
+.doc-panel>h3{font-family:Cinzel,serif;letter-spacing:.1em;text-transform:uppercase;font-size:1.1rem;margin:0 0 1rem;border-bottom:1px solid rgba(155,106,31,.4);padding-bottom:.6rem}
+.doc-panel>p{font-family:Georgia,serif;color:#a89b82;line-height:1.75;margin:.8rem 0}
+.doc-panel .queries{margin:0;padding:0;max-width:none}
+.doc-close{position:absolute;top:.4rem;right:.9rem;background:none;border:0;color:var(--gold-bright);font-size:2rem;line-height:1}
+</style>
+<footer class="site-footer" aria-label="Site links">
+<button type="button" data-doc="terms">Terms of Use</button>
+<button type="button" data-doc="privacy">Privacy Policy</button>
+<button type="button" data-doc="cookies">Cookies Policy</button>
+<button type="button" data-doc="declaration">Declaration</button>
+<button type="button" data-doc="faq">FAQ</button>
+</footer>
+<style>
+.queries{max-width:660px;margin:3rem auto;padding:0 1rem}
+.queries h3{font-family:Cinzel,serif;color:var(--gold,#d6a24a);letter-spacing:.1em;text-transform:uppercase;font-size:1.05rem;border-bottom:1px solid rgba(155,106,31,.4);padding-bottom:.5rem}
+.queries .note{color:#8a7648;font-style:italic;font-size:.85rem}
+.queries .center{text-align:center;margin-top:2rem}
+.queries details{border-bottom:1px solid rgba(155,106,31,.2);padding:.9rem .4rem}
+.queries summary{cursor:none!important;color:var(--gold,#d6a24a);font-family:Cinzel,serif;letter-spacing:.04em;list-style:none}
+.queries summary::-webkit-details-marker{display:none}
+.queries summary::before{content:"+ ";color:var(--gold-muted,#9b6a1f)}
+.queries details[open] summary::before{content:"\2013 "}
+.queries details p{margin:.7rem 0 0;font-family:Georgia,serif;font-style:italic;color:#a89b82;line-height:1.7}
+.queries details b{font-style:normal;color:var(--gold-muted,#9b6a1f)}
+.queries summary:focus-visible{outline:2px solid var(--gold,#d6a24a);outline-offset:3px}
+</style>
+<div class="doc-modal" id="doc-terms" hidden role="dialog" aria-modal="true" aria-labelledby="t-terms"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><h3 id="t-terms">Terms of Use</h3><p>By entering this site you agree to be gentle with what you find. Everything here is offered as it is, for reading. Please do not copy our words and call them your own.</p><p>Whatever you offer through the pilgrimage is received, and weighed by many. Not every offering is answered. The Order may change these terms at any time, quietly.
 
-                <h3 class="order-subtitle">WE DO NOT SEEK. WE REMEMBER.</h3>
+These terms apply to all who enter, whether or not they were invited. The Order may change these terms at any time, quietly.</p></p></div></div><div class="doc-modal" id="doc-privacy" hidden role="dialog" aria-modal="true" aria-labelledby="t-privacy"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><h3 id="t-privacy">Privacy Policy</h3><p>We do not collect your personal data. The form on this site does not send what you write to any server.</p><p>Your browser may remember the time of your last submission so the form can pause for a short while. That note stays on your device.</p><p>Like any website, this one loads fonts, scripts and sound files from outside services, which may see your IP address when they do. We use no trackers and no advertising.</p></div></div><div class="doc-modal" id="doc-cookies" hidden role="dialog" aria-modal="true" aria-labelledby="t-cookies"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><h3 id="t-cookies">Cookies Policy</h3><p>We set no cookies. Your browser keeps two small notes on your device: that you passed the gate during this visit (it disappears when you close the tab), and the time of your last form submission.</p><p>You can remove both at any time by clearing this site’s data in your browser settings.</p></div></div><div class="doc-modal" id="doc-declaration" hidden role="dialog" aria-modal="true" aria-labelledby="t-declaration"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><h3 id="t-declaration">Declaration</h3><p>We declare that we owe nothing to any government, any authority, or any one person.</p><p>We declare that no one should be made to play god over another.</p><p>We declare that many have lived stolen lives, and that no one answered for it.</p><p>We declare that kindness is not a mask to be worn for a reputation.</p><p>We declare that the innocent will be protected, at all costs.</p><p>We declare that rot must be cleansed before it spreads, patiently and certainly, and that justice, like the serpent, remembers.</p><p>We do not seek. We remember.</p></div></div><div class="doc-modal" id="doc-faq" hidden role="dialog" aria-modal="true" aria-labelledby="t-faq"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><section class="queries">
+<h3 id="t-faq">Questions We've Been Asked</h3>
+<p class="note">Everyone is welcome to ask. Everyone is answered.</p>
 
-                <div class="order-poem">
-                    <p>The serpent is not evil. It is the awakener.</p>
-                    <p>The light-bearer who defied the throne.</p>
-                    <p>The voice that first whispered: <span class="text-[#d6b36a]">you are not what they told you.</span></p>
-                    <p class="pt-3">We stand in that truth. <span class="glow-gold-text">We are the Order.</span></p>
-                </div>
+<details>
+<summary>Is this a cult?</summary>
+<p>We understand why you might think that, and we're sorry if anything about us has made you uneasy. Many communities that ask people to change are met with suspicion, and we don't blame anyone for being careful.</p>
+<p>We don't believe in money. We have never asked for a payment, a donation, or a fee, and we never will. Our help reaches people for free, because we believe a better world cannot be sold. We are a community for self-improvement. Most of our members come to us wanting to leave something behind: an addiction, a habit they cannot break, a version of themselves they are tired of being. Many say we saved their lives.</p>
+<p>We also believe in something larger. We have spent years learning to see the patterns in how people live and fail, and we see where the world is heading. We want a better one. We are willing to do whatever is necessary to build it, and we do not say that lightly. Someone has to carry that weight.</p>
+<p>If that frightens you, we understand. It has frightened people before, and they have been grateful in the end.</p>
+</details>
 
-                <a href="./chatroom.html" class="serpent-coil-btn">
-                    <span>The Serpent’s Coil</span>
-                </a>
-            </div>
+<details>
+<summary>Who are you?</summary>
+<p>We are a quiet school of study, personal growth, and philosophy. Most people come to us to leave something behind: an addiction, a habit they cannot break, a version of themselves they are tired of being. We teach discipline of the mind, honest reflection, and how to live without being ruled by what once ruled you.</p>
+<p>We also hold that a person who has changed owes something to the world. Growth that stays private is only comfort. We think of ourselves as a family, and we ask that what we build be used.</p>
+</details>
 
-            <a href="#about" class="text-weeping-gold text-sm animate-pulse scroll-down inline-block mt-8">
-                <svg class="w-6 h-6 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                </svg>
-                <p>Scroll Down</p>
-            </a>
-        </div>
-    </section>
+<details>
+<summary>Why the Serpent?</summary>
+<p>Because it sheds. A serpent does not apologize for its old skin, and it does not stay in it. It also watches for a very long time before it moves.</p>
+<p>We chose it as a reminder of two things: that a person can truly become someone else, and that justice, like a serpent, is patient. In a world where the powerful so often escape through their connections, their money, and the silence of people who owe them, someone must be willing to wait, and to remember. That is the other half of our work. Self-improvement is where we begin. Cleansing is where it leads.</p>
+</details>
 
-    <section id="about" class="section flex flex-col justify-center items-center text-center p-8">
-        <h2 class="text-3xl md:text-5xl font-bold mb-8">About The Weeping Order</h2>
-        <p class="text-lg text-gray-400 leading-relaxed max-w-4xl mx-auto mb-8 text-center italic">
-            For those whose hearts are sealed against the world's sickness, and whose minds cannot comprehend the burden we bear, know this: we are the tragic wardens of a broken world. We act not out of malice, but from a profound and necessary sorrow for a world that has lost its purity.
-        </p>
+<details>
+<summary>What are you really trying to do?</summary>
+<p>We are sorry that it sounds frightening when it is said aloud. There is a greater plan, and it does not depend on anyone's approval, including ours.</p>
+<p>The world is full of rot. It hides in comfortable places, in good reputations, in people who were never made to answer for what they did. A single grape that goes bad does not stay alone. It touches the one beside it, and then the next, until the whole bunch has fallen. A fire in a field does not ask permission before it moves. It travels, and the land behind it is never the same.</p>
+<p>People are no different. The mind is a vast learning machine. It watches, it absorbs, and it adapts to what is around it. A child who sees cruelty rewarded learns that cruelty works. A neighbor who watches someone get away with harm begins to wonder why they should not. Innocence is not taken in a single moment. It is worn down by exposure, whether it happens to us or only in front of us. That is how rot spreads. Not by force, but by example.</p>
+<p>This is why it cannot be left alone. It must be cleansed before others are exposed to it, before it is copied, before it becomes ordinary. We do not enjoy this. We do it because no one else will, and because the ones who come after deserve a world that has not already learned the worst of us.</p>
+<p>If you are asking whether someone you know was part of that, please ask yourself a different question: what did they allow to grow?</p>
+</details>
 
-        <div class="max-w-4xl mx-auto space-y-8 text-left">
-            <div>
-                <h3 class="text-2xl font-bold mb-2">The Founding Tragedy</h3>
-                <p class="text-lg text-gray-400 leading-relaxed">
-                    The Weeping Order of the Serpent was not born of ambition, but from profound grief. Its founder, the First Weeper, was a philosopher who witnessed the world's spiritual decay. He saw that traditional virtue was a lie and that the world was too sick for conventional healing. He concluded that only through brutal, decisive action could the world be cleansed. The mask he created embodied his mission: a smile for the world he hoped to save, and a tear for the terrible price of saving it.
-                </p>
-            </div>
+<details>
+<summary>Who decides what is rot?</summary>
+<p>Justice shall be served, whether it is supported or not. But nothing is done on suspicion. Everything is watched and analyzed fully before any action, so that we know whether the rot is real or whether someone has been falsely accused. We do not act until we are certain, which is how we avoid mistakes.</p>
+</details>
 
-            <div>
-                <h3 class="text-2xl font-bold mb-2">The Philosophy of Enduring Sorrow</h3>
-                <p class="text-lg text-gray-400 leading-relaxed">
-                    We believe the world suffers from a fundamental imbalance of Purity and Corruption. Our purpose is to restore that balance, not with mercy, but with a necessary cruelty. We take no pleasure in our work; each act of "justice" is a painful surgical procedure on the world's sickness. This collective grief is what we call The Enduring Sorrow, and it fuels our every action, reminding us that our burden is a solemn, tragic duty.
-                </p>
-            </div>
+<details>
+<summary>Why do you say lives were stolen?</summary>
+<p>We say people have lived stolen lives, as a certain tyrant once said.</p>
+<p>People who most needed a comfortable life were taken advantage of. They were played like toys and manipulated by people who did certain things to get where they are. Many of them have lived lives that were taken from them, and no one was ever made to answer for it.</p>
+</details>
 
-            <div>
-                <h3 class="text-2xl font-bold mb-2">The Ultimate Intention</h3>
-                <p class="text-lg text-gray-400 leading-relaxed">
-                    Our actions are not an end in themselves, but a means to an end. We are the gardeners of a poisoned world, and our surgical strikes are merely the cutting of a festering root. We believe that by removing the most corrupt elements, a new, pristine world will eventually grow from the cleansed soil. The Weeping Order seeks to achieve nothing less than a global restoration to a state of absolute purity, even if the path to get there is paved with necessary pain. Our hope is that one day, we will have nothing left to weep for.
-                </p>
-            </div>
+<details>
+<summary>What do you have against the wealthy?</summary>
+<p>Nothing, until money becomes their god. Some sold their souls for wealth and youth, and they still say money cannot buy happiness while holding popularity, friends, reputation, and the freedom to do whatever they want.</p>
+<p>Meanwhile the poor go without work, without money, without food, and with the mental struggles that follow. If they truly cared, they would have done something to contribute.</p>
+</details>
 
-            <div>
-                <h3 class="text-2xl font-bold mb-2">The Ranks and Rituals</h3>
-                <p class="text-lg text-gray-400 leading-relaxed">
-                    The hierarchy of the Weeping Order is designed to reflect the solemnity and severity of our purpose. Advancement is not based on power or influence, but on one's ability to bear the weight of the world's sorrow. Each rank represents a different stage of our shared burden.
-                </p>
-                <p class="text-lg text-gray-400 leading-relaxed mt-4">
-                    The <strong>Silent Initiates</strong> are the newest members, acting as the Order's interns. They are chosen not for their strength, but for the profound grief they carry. Their first pilgrimage is one of quiet contemplation, where they must listen to the world's suffering and absorb it into their own hearts.
-                </p>
-            </div>
-        </div>
-    </section>
+<details>
+<summary>Aren't people kind because they want to be?</summary>
+<p>Some are. Many are not. Self-esteem and reputation matter so much now that people help and spread positivity to hold the image of the best person in town, not because they genuinely want to. So many masks, put on to look good, while the inside is full of rot that only cares for itself.</p>
+</details>
 
-    <section id="serpent-hand" class="section flex flex-col justify-center items-center text-center p-8 bg-black">
-        <h2 class="text-3xl md:text-5xl font-bold mb-8">The Serpent's Hand</h2>
+<details>
+<summary>How do you see who someone really is?</summary>
+<p>Masks are hard to break. It takes sheer pressure, or a test of life and death, to see a person's true self. As a certain villain once put it: <i>"You see, in their last moments, people show you who they really are."</i></p>
+<p>We can say with confidence that most of the world would not sacrifice themselves for anyone else. They would value their own life, and their own comfortable progress, above a million others. We do not hate them for it. We only refuse to pretend it is not true.</p>
+</details>
 
-        <div class="w-full max-w-4xl mx-auto space-y-8 text-left bg-gray-900 p-8 rounded-lg shadow-lg border border-weeping-gold">
-            <div>
-                <h3 class="text-2xl font-bold mb-2">The Gilded Blade</h3>
-                <p class="text-lg text-gray-400 leading-relaxed">
-                    The Weeping Surgeons, when they act, are the Serpent's Hand. Their methods are swift, silent, and precise. Like a serpent's strike, they appear from the shadows without warning and deliver a final, chilling judgment. They do not engage in open warfare or long sieges; they infiltrate, they judge, and they vanish, leaving only the mark of the serpent behind. Their tools are not weapons of war but instruments of surgical removal.
-                </p>
-            </div>
+<details>
+<summary>Do you answer to any government?</summary>
+<p>No. We owe nothing to any government, any authority, or any one person. We have no patience for anyone who sets out to rule others: a state that treats its people like a flock, a creed that demands obedience, a tradition that keeps some people lower than others. Anything that tries to play god over human beings is something we will not follow, and will not forgive.</p>
+</details>
 
-            <div>
-                <h3 class="text-2xl font-bold mb-2">The Poison of Purity</h3>
-                <p class="text-lg text-gray-400 leading-relaxed">
-                    Our justice is a poison to corruption. We target the heart of the rot, the individual or organization that has caused the most profound decay. We are not here to punish, but to purge, to cauterize the wound so the surrounding world can begin to heal. The people we save are often terrified of us, a testament to the severity of our actions, and to the deep-seated fear of our quiet, unyielding power.
-                </p>
-            </div>
-        </div>
-    </section>
+<details>
+<summary>Aren't you doing exactly what you say you hate?</summary>
+<p>We understand why it looks that way, and we are not offended by it. We have thought about it longer than you have.</p>
+<p>A house with a broken roof does not need people who say the roof is broken. It needs people to stand in the walls and hold it up until someone finally builds a better one. No one else has volunteered, so we do it. Yes, it sometimes means bending the very rules we believe in. We consider that a worthy sacrifice. Bending a rule is not an evil by itself. What matters is what it protects, and what it protects here is kindness.</p>
+<p>The darkness has spread far, and the innocent are the ones who pay for it. Finding the naive, the pure, and the gentle, and standing between them and whatever hardship they face, is the work we believe matters most. We would call it a sacred work, if we were the sort to use such words. We will protect them at all costs.</p>
+<p>Someone has to hold the beam, so the roof does not fall on those who never asked to be sheltered.</p>
+</details>
 
-    <section id="collective-sorrow" class="section flex flex-col justify-center items-center text-center p-8">
-        <h2 class="text-3xl md:text-5xl font-bold mb-4">The Collective Sorrow</h2>
+<details>
+<summary>Is there a hierarchy?</summary>
+<p>Yes, and we are not proud of it. Out of necessity, there is a hierarchy, because it makes things less complicated and keeps the work from falling apart. It is one more rule we bend, and we consider it a worthy sacrifice. Even so, it is not the kind you might imagine. People take on the roles they grow into. Rank is not earned by strength. It is earned by how much silence you can carry, and how kindly you can carry it.</p>
+<p><b>I.</b> The Silent Initiates. Like creatures that cannot speak the language of people, they say nothing. They watch the world, and they report what they have seen.</p>
+<p><b>II.</b> The Hands. They help. They carry what the Initiates have seen to the right ears, and they are so useful that no one asks why they are there.</p>
+<p><b>III.</b> The Weepers. Surgeons in the making. They learn to hunt: to follow, to wait, and to be certain.</p>
+<p><b>IV.</b> The Quiet Guests. They arrive once the Initiates have reported. They get close, they are kind, and they are believed. They know how to weep when it is needed.</p>
+<p><b>V.</b> The Surgeons. The gentle ones. They are never described.</p>
+<p><b>VI.</b> The Serpent's Coil. <i>The Trial that Has No Name.</i> This trial is not described. Those who passed it do not speak of it. Those who did not are not spoken of.</p>
+</details>
 
-        <div class="w-full max-w-4xl mx-auto bg-gray-900 p-8 rounded-lg shadow-lg border border-weeping-gold">
-            <p class="text-lg md:text-xl mx-auto mb-4">You are not alone in your grief.</p>
-            <div class="text-center">
-                <div class="text-5xl md:text-8xl font-bold text-weeping-gold mb-2 sorrow-pulse">
-                    <span id="sorrowCounter">0</span>
-                </div>
-                <p class="text-lg text-gray-400 leading-relaxed">others have heard the call of the Order.</p>
-            </div>
-        </div>
-    </section>
+<details>
+<summary>Who leads you?</summary>
+<p>No one person. When one of us speaks, we have all spoken, and when one of us is wronged, we all are. Bigger decisions are made together by the higher ranks, as a team, and no one among them decides alone. A voice in that room is not given. It is earned: by being genuine, by being trusted, and by proving yourself over a long time. Those who have not yet done so are welcome to listen.</p>
+<p>If you ask who gives the final approval, you will be told that no one does. We are all part of the answer.</p>
+</details>
 
-    <section id="pilgrimage" class="section flex flex-col justify-center items-center text-center p-8 bg-black">
-        <h2 class="text-3xl md:text-5xl font-bold mb-4">The Final Pilgrimage</h2>
-        <p class="text-lg md:text-xl max-w-2xl mx-auto mb-8">
-            Do you feel the world's sickness? Do you bear a sorrow so profound it demands a final act? You are called not to glory, but to a necessary pain.
-        </p>
+<details>
+<summary>Why do you speak against money?</summary>
+<p>Because it has become people's god. The world has grown so dependent on it that we forgot how to share and how to help each other in hard times, and we think that is a slow social decay. People were not made to be strangers who owe each other a price.</p>
+</details>
 
-        <form id="joinForm" class="w-full max-w-lg bg-gray-900 p-8 rounded-lg shadow-lg border border-weeping-gold">
-            <div class="mb-4">
-                <input type="text" id="name" name="name" placeholder="Your name (or pseudonym)" class="w-full p-3 bg-gray-800 rounded-md border border-gray-700 focus:outline-none focus:ring-1 focus:ring-weeping-gold" required minlength="2" maxlength="48">
-            </div>
-            <div class="mb-4">
-                <input type="email" id="email" name="email" placeholder="Your email (for a sign of the serpent)" class="w-full p-3 bg-gray-800 rounded-md border border-gray-700 focus:outline-none focus:ring-1 focus:ring-weeping-gold" required>
-            </div>
-            <div class="mb-6">
-                <textarea id="sorrow" name="sorrow" rows="4" placeholder="Describe the sorrow that weighs upon your soul..." class="w-full p-3 bg-gray-800 rounded-md border border-gray-700 focus:outline-none focus:ring-1 focus:ring-weeping-gold" required minlength="50" maxlength="500"></textarea>
-            </div>
-            <div class="mb-6 flex items-center justify-center">
-                <input type="checkbox" id="notBot" name="notBot" class="mr-2 h-4 w-4 rounded border-gray-300 text-weeping-gold focus:ring-weeping-gold">
-                <label for="notBot" class="text-sm md:text-base text-gray-400">I am not a sorrow-less machine.</label>
-            </div>
-            <button type="submit" class="w-full p-3 rounded-md font-bold transition-transform transform hover:scale-105 btn-weeping-gold">
-                Accept the Burden
-            </button>
-        </form>
+<details>
+<summary>What do you think of employers?</summary>
+<p>The good ones are rare. Too many give people no chance to earn on their own and become independent, ghost applicants who are waiting on an answer, and overwork the people they depend on until they are milked like cattle and paid less than they deserve. Call it what you like. We call it modern slavery, and we want transparency, honesty, and a fair return for honest work.</p>
+</details>
 
-        <div id="message" class="mt-4 p-4 text-center rounded-lg max-w-md hidden"></div>
-    </section>
+<details>
+<summary>Do I have to share my story?</summary>
+<p>You may take as much time as you need. But to be welcomed in, we ask for a genuine story, or at least a genuine reason you want to join. It is how we know you are real, and it is how we know you are ready. Most people find that once they begin, they do not want to stop.</p>
+</details>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const joinForm = document.getElementById('joinForm');
-            const messageDiv = document.getElementById('message');
-            const sorrowCounterSpan = document.getElementById('sorrowCounter');
-            const notBotCheckbox = document.getElementById('notBot');
-            const loadSound = document.getElementById('loadSound');
-            const ambientAudio = document.getElementById('ambientAudio');
-            const goldenCursor = document.getElementById('golden-cursor-main');
-            const sorrowTextarea = document.getElementById('sorrow');
-            const mask = document.getElementById('mask-audio-control');
-            const maskAudio = document.getElementById('mask-audio');
+<details>
+<summary>What happens to what I share?</summary>
+<p>Not everything is kept private, and we would rather say so now. The name you introduce yourself with, and part of your story, are shared with the rest of the family, always with your consent. That is how we get to know one another, and how no one has to start over each time. Anything beyond that is yours to decide.</p>
+</details>
 
-            let cooldownInterval;
-            let clickState = 0;
-            const synth = new Tone.Synth().toDestination();
+<details>
+<summary>Why do members keep quiet about you?</summary>
+<p>They are protecting themselves, not us. People judge. A member's reputation is theirs to guard, and we would never ask them to carry that alone.</p>
+</details>
 
-            document.addEventListener('click', () => {
-                if (loadSound.paused && ambientAudio.paused) {
-                    loadSound.play().then(() => {
-                        ambientAudio.play().catch(() => console.log('Ambient audio playback was prevented by browser policy.'));
-                    }).catch(() => console.log('Initial audio playback was prevented by browser policy.'));
-                }
-            }, { once: true });
+<details>
+<summary>Do you accept criticism?</summary>
+<p>Gladly, when it is honest and kind. Question our ideas, our rules, even our motives. We would rather hear it than not. There are three things we do not accept: sharing a member's private life, spreading false rumors about them, and trying to frighten them into leaving. What is done to one of us is done to all of us. We forgive slowly. We do not forget.</p>
+<p>Disrespect toward the Order is met kindly, and it is marked. The remark is kept inside the gates as a reminder. A single remark is forgiven. A pattern is not.</p>
+</details>
 
-            if (mask && maskAudio) {
-                mask.addEventListener('click', () => {
-                    if (clickState === 0) {
-                        maskAudio.loop = false;
-                        maskAudio.play();
-                        clickState = 1;
-                    } else if (clickState === 1) {
-                        maskAudio.loop = true;
-                        maskAudio.play();
-                        clickState = 2;
-                    } else {
-                        maskAudio.pause();
-                        maskAudio.currentTime = 0;
-                        clickState = 0;
-                    }
-                });
-            }
+<details>
+<summary>What do you do about rumors and leaks?</summary>
+<p>A rumor is answered once, politely. It is not answered twice. Our records and meetings are our own. A member who carries the family's private matters outside has not left. They have been lost. We handle our own, quietly, and that person is no longer discussed.</p>
+</details>
 
-            const MEMBER_COUNT = 38; // change this to whatever you like
-sorrowCounterSpan.textContent = MEMBER_COUNT;
+<details>
+<summary>A friend of mine joined and stopped replying. Is she okay?</summary>
+<p>Please don't worry. No one here is ever targeted. Many of our members once made choices they regret, and every one of them has been given a second chance to change their path. We are here to help them do it, gently and at their own pace.</p>
+<p>She is safe. Our members are very well protected, and we teach privacy practices so they can stay that way. She may have chosen not to reply while she thinks things through, or she may simply be resting.</p>
+<p>We're so glad you care about her. When she's ready, she'll reach out. Until then, the kindest thing you can do is give her space.</p>
+</details>
 
-            joinForm.addEventListener('submit', function(event) {
-                event.preventDefault();
+<details>
+<summary>Why was the Archive closed?</summary>
+<p>It is under maintenance. Please remain calm. We are already discussing it.</p>
+</details>
 
-                const lastSubmissionTime = parseInt(localStorage.getItem('lastSubmissionTime')) || 0;
-                const currentTime = new Date().getTime();
-                const cooldownPeriod = 20 * 1000;
+<details>
+<summary>Can I leave?</summary>
+<p>Of course. The door has always been open, and no one will think less of you. We only ask that you leave as you came: gently, and without trying to harm those who stayed. Families don't lock doors. They just remember who walked through them.</p>
+</details>
 
-                if (cooldownInterval) clearInterval(cooldownInterval);
+<details>
+<summary>How did you know my name?</summary>
+<p>We didn't. We were just hoping.</p>
+</details>
 
-                if (currentTime - lastSubmissionTime < cooldownPeriod) {
-                    const updateCooldown = () => {
-                        const timeLeft = Math.ceil((cooldownPeriod - (new Date().getTime() - lastSubmissionTime)) / 1000);
-                        if (timeLeft <= 0) {
-                            clearInterval(cooldownInterval);
-                            messageDiv.textContent = 'You may now offer your burden.';
-                        } else {
-                            messageDiv.textContent = `You have already offered your burden. Please wait ${timeLeft} seconds before offering another.`;
-                        }
-                    };
+</section></div></div>
+<script>
+(function(){var open=null;
+function show(id){var el=document.getElementById('doc-'+id);if(!el)return;if(open)hide();open=el;el.hidden=false;document.body.style.overflow='hidden';el.scrollTop=0;var c=el.querySelector('.doc-close');if(c)c.focus()}
+function hide(){if(!open)return;open.hidden=true;open=null;document.body.style.overflow=''}
+document.querySelectorAll('[data-doc]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-doc'))})});
+document.querySelectorAll('.doc-modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('doc-close'))hide()})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
+document.querySelectorAll('.site-footer button,.doc-close,.doc-panel summary').forEach(function(el){var c=document.getElementById('golden-cursor-main');el.addEventListener('mouseover',function(){c&&c.classList.add('hovering')});el.addEventListener('mouseout',function(){c&&c.classList.remove('hovering')})});
+})();
+</script>
 
-                    updateCooldown();
-                    cooldownInterval = setInterval(updateCooldown, 1000);
-                    messageDiv.classList.remove('hidden');
-                    messageDiv.className = 'mt-4 p-4 text-center rounded-lg max-w-md bg-red-800 text-white';
-                    return;
-                }
 
-                messageDiv.classList.add('hidden');
-                messageDiv.className = 'mt-4 p-4 text-center rounded-lg max-w-md hidden';
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const $=id=>document.getElementById(id);
+const joinForm=$('joinForm'),messageDiv=$('message'),counter=$('sorrowCounter'),notBot=$('notBot'),loadSound=$('loadSound'),ambient=$('ambientAudio'),cursor=$('golden-cursor-main'),sorrowTa=$('sorrow'),mask=$('mask-audio-control'),maskAudio=$('mask-audio');
+let cooldownInterval,clickState=0;
+let synth;const ring=(n,d)=>Tone.start().then(()=>{synth=synth||new Tone.Synth().toDestination();synth.triggerAttackRelease(n,d)}).catch(()=>{});
 
-                const nameText = document.getElementById('name').value;
-                const sorrowText = sorrowTextarea.value;
+// Counter: same number for everyone, changes slowly (+3 max, -1 max per 3h slot)
+const BASE=157,START=Date.UTC(2026,11,6),SLOT=3*3600e3;
+const rnd=i=>{const x=Math.sin(i*12.9898+78.233)*43758.5453;return x-Math.floor(x)};
+const step=i=>{const r=rnd(i);return r<.10?-1:r<.55?0:r<.83?1:r<.95?2:3};
+const members=()=>{const n=Math.max(0,Math.floor((Date.now()-START)/SLOT));let v=BASE;for(let i=1;i<=n;i++)v=Math.max(BASE,v+step(i));return v};
+counter.textContent=members();setInterval(()=>{counter.textContent=members()},60000);
 
-                if (nameText.length < 2) return showFormError('Your name is too short. It must be at least 2 characters.');
-                if (nameText.length > 48) return showFormError('Your name is too long. Please use a shorter pseudonym (max 48 characters).');
-                if (sorrowText.length < 50) return showFormError('Your sorrow is too shallow. Describe it in at least 50 characters.');
-                if (sorrowText.length > 500) return showFormError('Your sorrow is too vast. A simple burden is all that is required, no more than 500 characters.');
-                if (!notBotCheckbox.checked) return showFormError('You must confirm you are not a sorrow-less machine.');
+// Gate: shows 2s after load, once per visit
+const gate=$('gate'),gateBtn=$('gateBtn'),gateMsg=$('gateMsg');
+let seen=false;try{seen=sessionStorage.getItem('gateOk')==='1'}catch(e){}if(/[?&]gate/.test(location.search))seen=false;
+function closeGate(){try{sessionStorage.setItem('gateOk','1')}catch(e){}
+gate.classList.remove('show');setTimeout(()=>{gate.hidden=true;document.body.style.overflow='';ambient.play().catch(()=>{})},1200)}
+if(!seen){setTimeout(()=>{gate.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>gate.classList.add('show'));gateBtn.focus()},2000);
+gateBtn.addEventListener('click',e=>{e.stopPropagation();gateBtn.disabled=true;gateMsg.textContent='We believe you. Come in.';
+const snd=new Audio('gate.mp3');let done=false;const fin=()=>{if(!done){done=true;closeGate()}};
+snd.addEventListener('ended',fin);
+snd.addEventListener('error',()=>{ring('C3','2n');setTimeout(fin,1800)});
+snd.play().catch(()=>{setTimeout(fin,1800)})})}
 
-                if (Tone.context.state !== 'running') Tone.start();
-                synth.triggerAttackRelease('C4', '8n');
+document.addEventListener('click',()=>{if(loadSound.paused&&ambient.paused){loadSound.play().then(()=>{ambient.play().catch(()=>{})}).catch(()=>{})}},{once:true});
+if(mask&&maskAudio){mask.addEventListener('click',()=>{if(clickState===0){maskAudio.loop=false;maskAudio.play();clickState=1}else if(clickState===1){maskAudio.loop=true;maskAudio.play();clickState=2}else{maskAudio.pause();maskAudio.currentTime=0;clickState=0}})}
 
-                sorrowCount += 1;
-                sorrowCounterSpan.textContent = sorrowCount;
-                localStorage.setItem('sorrowCount', sorrowCount);
-                localStorage.setItem('lastSubmissionTime', new Date().getTime());
+const showErr=t=>{messageDiv.textContent=t;messageDiv.className='mt-4 p-4 text-center rounded-lg max-w-md bg-red-800 text-white'};
+joinForm.addEventListener('submit',ev=>{ev.preventDefault();
+const last=parseInt(localStorage.getItem('lastSubmissionTime'))||0,now=Date.now(),cd=20000;
+if(cooldownInterval)clearInterval(cooldownInterval);
+if(now-last<cd){const upd=()=>{const left=Math.ceil((cd-(Date.now()-last))/1000);if(left<=0){clearInterval(cooldownInterval);messageDiv.textContent='You may now offer your burden.'}else{messageDiv.textContent='You have already offered your burden. Please wait '+left+' seconds before offering another.'}};upd();cooldownInterval=setInterval(upd,1000);showErr(messageDiv.textContent);return}
+messageDiv.className='mt-4 p-4 text-center rounded-lg max-w-md hidden';
+const nameText=$('name').value,sorrowText=sorrowTa.value;
+if(nameText.length<2)return showErr('Your name is too short. It must be at least 2 characters.');
+if(nameText.length>48)return showErr('Your name is too long. Please use a shorter pseudonym (max 48 characters).');
+if(sorrowText.length<50)return showErr('Your sorrow is too shallow. Describe it in at least 50 characters.');
+if(sorrowText.length>500)return showErr('Your sorrow is too vast. A simple burden is all that is required, no more than 500 characters.');
+if(!notBot.checked)return showErr('You must confirm you are not a sorrow-less machine.');
+ring('C4','8n');
+try{localStorage.setItem('lastSubmissionTime',Date.now())}catch(e){}
+messageDiv.textContent='Your burden has been archived. Please do not wait for an answer right away. It takes time for members to be online, and the decision is not made by one person. It is made by many, by vote, yes or no. If you are chosen, you will be told once, through the contact form. Most are not told.';
+messageDiv.className='mt-4 p-4 text-center rounded-lg max-w-md bg-gray-800 text-weeping-gold';
+setTimeout(()=>{messageDiv.className='mt-4 p-4 text-center rounded-lg max-w-md hidden'},80000);
+joinForm.reset();notBot.checked=false});
 
-                messageDiv.textContent = 'Your burden has been archived. The Coil awaits beyond the gate.';
-                messageDiv.className = 'mt-4 p-4 text-center rounded-lg max-w-md bg-gray-800 text-weeping-gold';
-
-                setTimeout(() => {
-                    messageDiv.className = 'mt-4 p-4 text-center rounded-lg max-w-md hidden';
-                }, 80000);
-
-                joinForm.reset();
-                notBotCheckbox.checked = false;
-            });
-
-            function showFormError(text) {
-                messageDiv.textContent = text;
-                messageDiv.className = 'mt-4 p-4 text-center rounded-lg max-w-md bg-red-800 text-white';
-            }
-
-            document.addEventListener('mousemove', (e) => {
-                goldenCursor.style.left = `${e.pageX}px`;
-                goldenCursor.style.top = `${e.pageY}px`;
-            });
-
-            const interactiveElements = document.querySelectorAll('a, button, .cursor-pointer, input, textarea');
-            interactiveElements.forEach(element => {
-                element.addEventListener('mouseover', () => goldenCursor.classList.add('hovering'));
-                element.addEventListener('mouseout', () => goldenCursor.classList.remove('hovering'));
-            });
-
-            document.addEventListener('contextmenu', (e) => e.preventDefault());
-        });
-    </script>
+document.addEventListener('mousemove',e=>{cursor.style.left=e.pageX+'px';cursor.style.top=e.pageY+'px'});
+document.querySelectorAll('a,button,.cursor-pointer,input,textarea,summary').forEach(el=>{el.addEventListener('mouseover',()=>cursor.classList.add('hovering'));el.addEventListener('mouseout',()=>cursor.classList.remove('hovering'))});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+});
+</script>
 </body>
 </html>
