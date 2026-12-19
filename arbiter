@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Arbiter | The Weeping Order of the Serpent</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;600;700&display=swap');
+:root{--gold:#d6a24a;--gold-muted:#9b6a1f;--bone:#d8d1bf;--moss:#8fb89a}
+*,*::before,*::after{box-sizing:border-box}
+img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;max-width:100%;height:auto;display:block}
+body{margin:0;background:#000;color:var(--bone);font-family:Inter,sans-serif;padding:2rem 1rem 4rem}
+.wrap{max-width:680px;margin:0 auto}
+.back{display:block;text-align:center;margin-bottom:1.5rem;color:var(--gold-muted);font-family:Cinzel,serif;letter-spacing:.1em;text-transform:uppercase;font-size:.75rem;text-decoration:none}
+.back:hover,.back:focus-visible{color:var(--gold);outline:none}
+h1{font-family:Cinzel,serif;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;text-align:center;text-shadow:0 0 16px rgba(214,162,74,.5);font-size:1.7rem;margin:1rem 0 .3rem}
+.tag{text-align:center;font-family:Cinzel,serif;color:#8a7648;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;margin:0 0 1.5rem}
+h3{font-family:Cinzel,serif;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:1.02rem;margin:2.4rem 0 .5rem;border-bottom:1px solid rgba(155,106,31,.4);padding-bottom:.5rem}
+p{font-family:Georgia,serif;line-height:1.75;color:#a89b82;margin:.9rem 0}
+.fig{margin:1.4rem 0;text-align:center}
+.fig img{margin:0 auto;border:1px solid rgba(155,106,31,.5);border-radius:.6rem;box-shadow:0 0 30px rgba(143,184,154,.12)}
+.fig.angel img{background:#fff;max-width:340px}
+.fig.sm img{max-width:300px}
+.fig figcaption{font-style:italic;color:#6e6450;font-size:.8rem;margin-top:.5rem;font-family:Georgia,serif}
+.lede{font-style:italic;color:#b8a06a;text-align:center}
+.quote-card{margin:1.6rem 0;padding-top:1rem;border-top:1px solid rgba(155,106,31,.3)}
+.quote-card h4{font-family:Cinzel,serif;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;font-size:.95rem;margin:0 0 .3rem}
+.q-desc{font-style:italic;color:#8a7648;font-size:.85rem;margin:0 0 .8rem}
+blockquote{margin:0;padding-left:1rem;border-left:2px solid rgba(143,184,154,.5);font-family:Georgia,serif;color:#a89b82;line-height:1.75;font-size:.95rem}
+.facts{font-family:Georgia,serif;color:#a89b82;line-height:1.7;padding-left:1.1rem;margin:.9rem 0}.facts li{margin:.4rem 0}.facts b{color:var(--gold)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.4rem 0}.duo figure{margin:0;text-align:center}.duo img{width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid rgba(155,106,31,.5);border-radius:.6rem;box-shadow:0 0 30px rgba(143,184,154,.12);background:#fff}.duo figcaption{font-family:Georgia,serif;font-style:italic;color:#8a7648;font-size:.8rem;margin-top:.5rem;line-height:1.4}.duo figcaption b{font-family:Cinzel,serif;font-style:normal;color:var(--gold);letter-spacing:.06em;font-size:.82rem}.duo-text{display:grid;grid-template-columns:1fr;gap:0 1.5rem}@media(min-width:700px){.duo-text{grid-template-columns:1fr 1fr;align-items:start}}
+.duo img.angel-img{object-fit:contain;background:#050505}
+.motto{text-align:center;font-family:Cinzel,serif;color:var(--moss);letter-spacing:.1em;font-size:1.1rem;border:0;padding:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="./index.html">&larr; Return</a>
+<h1>The Arbiter</h1>
+<p class="tag">Justice, by any means</p>
+
+<div class="duo">
+<figure><img draggable="false" class="angel-img" src="favicon.png" alt="A black-winged archangel holding a scroll and a set of scales" loading="lazy"><figcaption><b>The Archangel Michael</b><br>What we say we are.</figcaption></figure>
+<figure><img draggable="false" src="arbiter.jpg" alt="A hooded figure in an ivory mask with a golden band, glowing green eyes and a black teardrop" loading="lazy"><figcaption><b>The Arbiter</b><br>What we are willing to become.</figcaption></figure>
+</div>
+
+<div class="duo-text">
+<div>
+<h3>The Archangel Michael</h3>
+<p>This is the Archangel Michael. We chose him on purpose, and we will explain why.</p>
+<p>In the Bible he is the captain of the heavenly host, the one sent against the dragon. In Revelation he drives down "that ancient serpent." We named ourselves for the serpent and then chose as our face the one who cast it down. We have never fully explained that, and we are not going to start. The serpent in our telling is the awakener, and the angel is the messenger. We are both, and neither is comfortable.</p>
+<p>In Christian art, Michael is also the one who weighs souls at the end. That is why he holds scales. The scroll in his other hand is the record: everything written down, nothing lost. For us the scroll is the Ledger and the scales are the Weighing. His wings are black because we do not pretend justice is clean. His robe is heavy and gold because it is meant to be honest and expensive.</p>
+<p>Michael is the first verification. He is the messenger and the record. He already knows the person: the scroll holds what was done, and the scales show what it weighed. When he finds someone, the message goes out, and that is where his work ends.</p>
+<p>The Arbiter is the second. He does not take the message on faith. He studies the life for himself, observes the person, delves into their past and their memories, and weighs it all again from the start. Only when his own weighing agrees with the record does he act. If it does not agree, the matter ends there. One confirms what was done. The other confirms who did it. Neither is enough alone.</p>
+<p>The second weighing is also a hope. The Arbiter does not act on suspicion, and each time he looks into a life he hopes to find that the person has changed and feels true remorse.</p>
+<p>Michael is not a member and not a rank. We keep him as a reminder of the standard we try to meet, and we are not always worthy of him. Michael is what we say we are. The Arbiter is what we are willing to become. Someone has to be, and we have never pretended it costs nothing.</p>
+</div>
+<div>
+<h3>The Arbiter</h3>
+<p class="lede">Our mascot. The Order was begun by a person with an idea, not by a spirit. He is the face we gave the idea: a judge who looks at a whole life before he speaks a word.</p>
+<p>He is the second verification. He receives the message, studies the life behind it, and weighs it again from the start. Only then does he act.</p>
+</div>
+</div>
+
+
+<ul class="facts">
+<li><b>Nature:</b> Ancient supernatural entity</li>
+<li><b>Alignment:</b> Antihero, morally conflicted</li>
+<li><b>Occupation:</b> Judge, executioner and hunter of the irredeemably corrupt</li>
+<li><b>Physical form:</b> Possessed human host</li>
+<li><b>Primary artifact:</b> The Ancient Mask</li>
+<li><b>Signature weapon:</b> A compact, spiked, ball-headed mace</li>
+</ul>
+
+<h3>I. Identity and Purpose</h3>
+<p>There are beings that protect humanity, beings that destroy it, and beings that exist beyond the understanding of ordinary people. He is something different.</p>
+<p>An ancient spirit whose existence revolves around justice, he considers himself an instrument of correction in a world that has repeatedly failed to tell those who deserve forgiveness from those who have chosen to become monsters.</p>
+<p>He is not a conventional hero, nor does he consider himself a villain. He is a judge who believes his responsibility goes beyond identifying wrongdoing. He must determine whether a person is capable of changing, whether their remorse is genuine, and whether their continued existence is an ongoing threat to others.</p>
+<p>He does not immediately punish everyone who commits an evil act. Instead, he observes. He investigates. He remembers. And when he finally reaches his verdict, he rarely hesitates.</p>
+<p>To him, justice is not revenge for its own sake. It is preventing corruption from continuing to spread. His understanding of justice is ancient, uncompromising and frequently terrifying.</p>
+
+<h3>II. The Judgment: Weighing a Soul</h3>
+<p>His most extraordinary ability is his capacity to perceive the entirety of another person's existence. When he meets someone, he can delve into their memories and examine their history: their childhood, their experiences, their decisions, their motivations, their regrets and the circumstances that shaped them.</p>
+<p>He does not merely see what someone has done. He sees why. He can distinguish between a person who committed terrible acts out of desperation, someone who genuinely regrets them, and someone who deliberately manipulates others while pretending to be remorseful.</p>
+<p>He is most interested in what happens after the wrongdoing. Has the person acknowledged their mistakes? Have they genuinely tried to change? Do they regret the suffering they caused, or only the consequences they met? Are they still the same person who committed those acts?</p>
+<p>He understands that people are complicated and that circumstances shape their decisions. But he does not consider circumstances a universal excuse. Recognizing one's mistakes means very little without actually changing. A person who repeatedly harms others, expresses temporary remorse and then returns to the same behavior is not someone he considers redeemed. He weighs the entirety of a person's character, not a single moment.</p>
+
+<h3>III. Observation: The Waiting Judge</h3>
+<p>Perhaps his most unsettling trait is his patience. He does not necessarily act as soon as he discovers someone corrupt. He can observe a person for a long time, studying their behavior and waiting to see whether they change. He watches their interactions, their decisions, and the way they treat people when they believe nobody is looking, to learn whether their goodness is real or another performance.</p>
+<p>He is particularly interested in those who keep respectable public identities while exploiting, manipulating or destroying lives in private. He can wait for the perfect moment. He does not need to announce his presence, threaten his target or reveal that they have been judged. By the time the target realizes something has been watching them, the judgment may already have been passed.</p>
+<p>He is not hunting randomly. He is conducting an investigation that happens to end in a hunt.</p>
+
+<h3>IV. The Verdict: Retribution</h3>
+<p>Once he concludes that someone is irredeemably corrupt and still threatens others, his behavior changes. The patient observer becomes an aggressive and relentless hunter. His methods are brutal, particularly toward those he believes have repeatedly abused their power, exploited the vulnerable or escaped accountability through manipulation.</p>
+<p>He does not necessarily believe every offender deserves the same treatment. His response depends on the nature of their actions, their history, and whether he believes they have any genuine capacity for redemption. But he can become disturbingly sadistic toward those he considers beyond saving, and he sometimes takes satisfaction in watching the corrupt feel the fear and helplessness they inflicted on others.</p>
+<p>This is where his identity as a protector becomes morally complicated. He wants to prevent suffering, yet he is capable of inflicting it. He considers the contradiction necessary. Others might call it hypocrisy. He calls it judgment.</p>
+
+<h3>The Hunt</h3>
+<p>When the verdict is reached, the Waiting Judge is gone. What follows is a pursuit that does not tire, does not bargain and does not forget. He does not need the target to run. He has already learned their routines, their habits and the places they feel safe, and he arrives at the hour they feel safest. A man who has spent years believing himself untouchable discovers, in a single evening, that he was only being allowed to live.</p>
+<p>Distance does not help. Locks do not help. Money, lawyers and loyal friends do not help. He is patient enough to wait out any of them and certain enough that waiting has never once changed his mind. Those he hunts rarely understand the reason. Some do. Those who do tend to stop pleading, because they recognize the look of someone who has already read their whole life.</p>
+<p>He does not hurry the ending. He wants them to feel, at least once, what they made others feel.</p>
+
+<h3>Those Who Stand in the Way</h3>
+<p>The corrupt are rarely alone. There are protectors: a family that says he has changed, a friend who believes the best of him, an employee who was told it was all a misunderstanding. Most of them do not know what he did. They stand between the hunter and the hunted because they believe they are doing something good.</p>
+<p>The Arbiter does not begin with anger toward them. He asks them to step aside. Once. He is quiet about it, and almost kind.</p>
+<p>If they refuse, he reaches for them.</p>
+
+<h3>The Showing</h3>
+<p>Through touch alone (a hand, an arm, a head) he can open a protector's mind to what the hunted person did. Not as a story. As an experience. The protector sees each act from the inside, hears what was said, feels what was taken. For a moment they carry the whole weight of the sin they were defending. It works only on someone who does not already know. It cannot be forced on a mind that has chosen not to look away.</p>
+<p>The effect is usually immediate. Some drop to their knees. Some step back, shaking, and do not return. Some walk away from the person they loved, and he lets them go. The Showing is not a punishment. It is his one act of mercy toward those who stand in the wrong place by accident.</p>
+<p>But some remain. They have seen everything and stand there anyway.</p>
+<p>To him, that is a different thing entirely. A person who understands the sin and still chooses to shield it has taken it up. They are no longer guarding a man. They are carrying his crime, and he judges them as he would have judged the man.</p>
+
+<h3>When His Rule Breaks</h3>
+<p>His rule is simple. He weighs the unknowing and the knowing differently. He gives the unknowing the Showing, and he spares them if they step aside. But he is not a calm being, and the rule belongs to a judge who is patient. When he is irritated, or delayed, or tired of being blocked, the judge steps aside and something older takes his place.</p>
+<p>Then he stops weighing. In his anger, a protector and the protected are the same. If there is no other way past them, he will cut through the one to reach the other, and he will tell himself that the protector chose it.</p>
+<p>He does not like his ways being questioned. He has lived long enough to have seen every argument, every plea and every excuse, and each new one only irritates him, because it comes from someone who has not yet lived long enough to understand. When lawmen stand in his way, or protectors who insist the hunted man deserves a trial, he does not hear a principle. He hears the same voice that failed everyone before them. He does not care who they are, and a badge, a title or a law does not move him. Threats from him are rare, and they are never repeated.</p>
+<p>He knows this is a failure of his own law. He has always known. It is one more reason the question of who gave him the authority to judge has never been answered, and one more reason it should frighten the people he meets.</p>
+
+<h3>V. The Ancient Mask: Prison and Identity</h3>
+<p>The mask is not simply an artifact that grants him power. It is his prison. His actual existence is bound to it, leaving him without an independent body through which to touch the material world. It is the link between his spiritual existence and the physical realm.</p>
+<ul class="facts">
+<li>An ivory-white face with an elegant, ancient appearance.</li>
+<li>An ornamental golden forehead band with a central eye symbol.</li>
+<li>Delicate golden curls decorating both cheeks.</li>
+<li>A purple crack-like marking on the left cheek.</li>
+<li>A black teardrop beneath the right eye.</li>
+<li>Narrow, completely dark eye openings lit by an eerie green glow.</li>
+<li>An intentionally asymmetrical mouth: the upper lip on his left side raised, the one on his right, beneath the teardrop, lowered.</li>
+</ul>
+<p>The mask's expression never changes to show his state. His eyes reveal his intensity. The green glow is always present, even when he is calm. As his anger grows it intensifies, until it becomes an almost overwhelming emerald radiance. The mask is both his identity and his curse.</p>
+<figure class="fig"><img draggable="false" src="arbiter-sheet.png" alt="Character sheet of the Arbiter: poses, mask details, the mace and expressions" loading="lazy"><figcaption>The character sheet.</figcaption></figure>
+
+<h3>VI. Possession: The Borrowed Body</h3>
+<p>Because he has no body of his own, he must inhabit another person's to act in the physical world. It is not necessarily experienced as an attack. A potential host finds the mask and feels an inexplicable pull toward it. They admire its craftsmanship, study its details, feel an unusual desire to put it on. Their curiosity becomes an overwhelming urge. Eventually, they put it on, and the spirit takes control.</p>
+<p>The host's consciousness is suppressed while the ancient entity assumes their body. Their appearance remains largely unchanged, though their movements, posture and behavior become expressions of the spirit's personality. The body becomes far stronger than its natural limits would allow, and it can recover from injuries through supernatural healing, so the spirit can pursue its objectives despite physical damage.</p>
+<p>When the spirit finally releases its host, the person returns to consciousness. They do not remember the possession as a continuous experience. It feels like waking from an unusually vivid and disturbing dream. They may remember fragments, strange sensations or disconnected images, and may even feel an inexplicable fascination with the mask afterward. The spirit can hold control for years, so some hosts lose enormous portions of their lives without ever understanding what happened to them.</p>
+
+<h3>VII. The Curse: A Morally Conflicted Guardian</h3>
+<p>Despite his intimidating nature, he is not indifferent to the people whose bodies he inhabits. He understands that possession deprives another individual of their autonomy. He knows his hosts have lives, relationships and ambitions that continue to exist while he controls their bodies.</p>
+<p>This creates a contradiction. He needs a host to function, but he does not necessarily want to take someone's life away from them. Sometimes he releases control because he has occupied a body for too long. Sometimes he grows attached to a particular host. Sometimes he simply feels guilty. But his guilt does not always stop him from doing it again.</p>
+<p>His existence is a perpetual conflict between his desire to enforce justice and his inability to exist without taking something from another person. He is simultaneously a guardian and a parasite, a judge and an executioner, a protector and a captor.</p>
+
+<h3>VIII. Powers and Abilities</h3>
+<ul class="facts">
+<li><b>Superhuman Strength.</b> Far beyond that of an ordinary human. Even in an average person's body he can perform extraordinary feats.</li>
+<li><b>Supernatural Regeneration.</b> His host's body recovers from injuries that would incapacitate an ordinary person. Damage does not necessarily stop his pursuit.</li>
+<li><b>Memory Delving.</b> He investigates a person's entire history by accessing their memories and experiences.</li>
+<li><b>Moral Perception.</b> He recognizes discrepancies between someone's outward behavior, their intentions and their true character.</li>
+<li><b>Spiritual Possession.</b> He takes control of a human body through the mask, using it as his vessel.</li>
+<li><b>Enhanced Persistence.</b> He continues pursuing a target despite exhaustion, injury or resistance.</li>
+<li><b>The Showing.</b> By touch alone he can make a protector experience the sins of the person they are defending. It works only on someone who does not already know.</li>
+<li><b>Predatory Patience.</b> He can observe a person for extended periods before deciding whether to intervene.</li>
+</ul>
+
+<h3>IX. The Weapon: The Spiked Mace</h3>
+<p>His signature weapon is a compact, one-handed, ball-headed mace. It has a dark handle with metallic collars and a spherical metal head with short, sharp spikes. Its proportions are deliberately modest, about half the length of an arm. He does not need an enormous weapon to be intimidating, since his strength makes even a small one dangerous. The mace is practical, archaic and brutally direct, and it gives him a recognizable silhouette that sets him apart from conventional masked slashers.</p>
+
+<h3>X. Personality and Philosophy</h3>
+<ul class="facts">
+<li><b>The Ancient Judge.</b> Cold, calculating, and convinced that his understanding of justice is superior to ordinary human judgment.</li>
+<li><b>The Vengeful Spirit.</b> Aggressive, hateful toward corruption, and capable of terrifying brutality.</li>
+<li><b>The Morally Conflicted Guardian.</b> Genuinely interested in protecting the innocent, yet struggling with the bloodlust and violence that come with his existence.</li>
+<li><b>The Tragic Prisoner.</b> An ancient consciousness that cannot experience the physical world on its own and must repeatedly borrow the bodies of others.</li>
+</ul>
+<p>These are not separate personalities. They are different expressions of the same being. He can show patience and compassion toward one person, then terrifying cruelty toward another. He can feel guilt about possessing someone while believing his actions are necessary. He is not incapable of understanding morality. His problem is that he believes his interpretation of morality gives him the authority to act beyond its boundaries.</p>
+
+<h3>XI. Symbolism: Cutting Away the Rot</h3>
+<p>His philosophy is a garden. A garden requires maintenance, and dead and decaying growth must sometimes be removed to stop disease from spreading and destroying what remains healthy. He applies this to humanity. Corruption can spread through institutions, relationships and entire societies when left unchecked, and he sees himself as the one who finds the rot and removes it before it consumes everything else.</p>
+<p>The metaphor also exposes his greatest flaw. Who decides which flowers are diseased? Who determines whether something can recover? And what happens when the gardener mistakes something living for something rotten? He believes he is preserving the garden. But his certainty may be just as dangerous as the corruption he seeks to destroy.</p>
+
+<h3>XII. Before the Mask</h3>
+<p>He was once a physical manifestation of the primordial dark, or perhaps a being that lived within it. He had a form of his own, though it may not have resembled anything human. He existed before the world had its familiar structure, before mortal life, and possibly before the rules of existence were set. He was not necessarily evil. He belonged to something that existed before good and evil, life and death, had any meaning.</p>
+<p>In some tellings he is older still, though he was not the first. Before the dark there was another existence, an earlier age with its own beings and its own rules, and he was one of many. Some say they were monsters. Others say they were only things that had no name yet.</p>
+<p>That age did not end in fire or flood. It ended in nothing: everything in it unmade until there was not even emptiness left. He is one of the few things that was carried through. How, no one knows. Perhaps he refused to end. Perhaps the ending missed him. Perhaps something kept him. That is why he is called a survivor from before there was even nothing.</p>
+<p>What he carries from that age he does not speak of. The dark the Maker later fought and sealed may have been only what remained of it, and he may be the last who remembers what it was.</p>
+
+<h3>XIII. The Attention He Drew</h3>
+<p>At some point his actions caught the eye of a higher power. Perhaps he interfered with creation. Perhaps he challenged whoever sealed away the primordial dark. Perhaps he simply refused to stay where he was meant to be. He was not imprisoned because he was weak. He was imprisoned because someone judged him too dangerous to remain free. Whoever bound him may have been preventing a catastrophe, or may have feared what he could one day become.</p>
+
+<h3>XIV. The Mask and the Loophole</h3>
+<p>The mask was not necessarily made to contain him. It may have become, by accident, the one thing that lets him survive past the limits of existence. His original body could be destroyed, restrained, or cut off from existence. His essence, bound to the mask, could not. Destroying his body no longer meant destroying him. Mortal beings and their powers cannot permanently erase him. Civilizations may vanish, gods may die, the universe may change or end, and his essence could remain. The cage became the loophole.</p>
+<p>And because he has no body of his own, he needs human hosts to touch the world, which connects directly to the possession.</p>
+
+<h3>XV. How He Survived: Three Possibilities</h3>
+<p>We tell three versions, and we do not choose between them.</p>
+<ul class="facts">
+<li><b>The Escapee.</b> He deliberately escaped God's attempt to seal the dark.</li>
+<li><b>The Forgotten Fragment.</b> God sealed the dark but unknowingly left a fragment behind.</li>
+<li><b>The Exception.</b> God knew he survived, and deliberately allowed him to remain.</li>
+</ul>
+<p>His imprisonment could have been punishment, containment, or even an attempt to protect creation from something that had not yet shown its true nature. The being who bound him may have misunderstood him, or understood him perfectly.</p>
+
+<h3>XVI. The Question of His Beginning</h3>
+<p>Was he made to judge humanity, or did he exist before it? There are three answers.</p>
+<ul class="facts">
+<li><b>Primordial Judge.</b> He existed before humanity, perhaps as an embodiment of judgment, balance or cosmic order. Humanity was simply one of the many things he began to observe.</li>
+<li><b>Ancient Human Judge.</b> He began alongside the earliest humans, through an ancient curse, ritual or transformation.</li>
+<li><b>Unknown Origin.</b> Even he does not remember. He knows only that he has always existed, and no one has ever been able to explain why.</li>
+</ul>
+<p>An entity who can examine the whole history of another person's life, yet cannot fully understand his own beginning.</p>
+
+<h3>XVII. The Forgotten Age: Before the Gods</h3>
+<p>Long before the great civilizations, before the Egyptian myths, before temples were raised in the names of deities, there was something else. Him. His origins are unknown, even to himself in certain respects. He may have existed before humanity had the language to describe him. He was already watching when the earliest communities formed their understanding of morality, punishment, responsibility and justice.</p>
+<p>He was not necessarily worshipped as a god. He was regarded as an entity that appeared when wrongdoing became too deeply rooted to be corrected by ordinary means. Some communities feared him. Others considered him a necessary guardian. His presence may have inspired some of humanity's earliest ideas about judgment, but no surviving evidence connects him to any known mythology.</p>
+
+<h3>XVIII. The Age of Worship</h3>
+<p>At some point he became known throughout the ancient world, and different civilizations understood him differently. Some considered him a divine executioner. Others believed he was a guardian of the innocent. Some regarded him as an omen before the downfall of corrupt rulers. Others believed that looking into his eyes meant having one's whole life judged.</p>
+<p>His identity was never consistent. People gave him different titles and explained him through their own beliefs, but none necessarily understood what he was. He was not interested in being worshipped. He wanted humanity to understand the consequences of its actions.</p>
+
+<h3>XIX. The Great Forgetting</h3>
+<p>Perhaps the most tragic part of his existence is that he was forgotten. Civilizations collapsed. Languages disappeared. Temples were abandoned. Written records were destroyed or buried. The people who recognized him died, and their descendants inherited different beliefs. His name disappeared. His stories became fragmented legends, and eventually even those ceased to exist.</p>
+<p>Imagine an entity once feared by entire civilizations, living in a modern world where nobody recognizes his face. He could walk through a museum of ancient artifacts without finding a single reference to himself. He might recognize objects, symbols and architecture from civilizations that no longer remember him. Humanity moved on. He did not.</p>
+
+<h3>XX. His Relationship with the Gods</h3>
+<p>This we leave deliberately mysterious. If he predates the Egyptian gods and the other great pantheons, there are several possibilities. He may have existed independently of the gods, in an entirely different order of supernatural existence. The gods may have emerged after humanity began interpreting natural and supernatural phenomena, while he had already existed for ages. Some gods might have known of him, feared him, or considered his judgment an intrusion into their domains.</p>
+<p>Imagine a deity who believes themself the ultimate authority over humanity discovering that an ancient entity has been judging human souls since before their worship began. The Arbiter does not recognize divine authority. He judges actions, not titles. A king, a murderer, a priest and a god would all be subject to his scrutiny.</p>
+
+<h3>XXI. The Loneliness of Immortality</h3>
+<p>He has watched humanity change countless times, yet he remains fundamentally the same. He has watched civilizations rise and disappear, watched humanity build new laws and moral systems, and watched people commit the same mistakes under different names. Perhaps this explains his increasingly severe personality. He has seen corruption survive every political system, every religious movement and every supposed moral revolution. He has become convinced that humanity cannot always correct itself. And perhaps, after thousands upon thousands of years, he has started confusing patience with permission.</p>
+
+<h3>XXII. The Forgotten Age: A Summary</h3>
+<p>The entity's origins extend beyond recorded human history. He is believed to have existed before the great ancient civilizations, potentially before the earliest mythological traditions. There was a time when his existence was widely recognized. His presence inspired fear, reverence and countless interpretations. Some considered him a divine judge, others a supernatural guardian, and some believed he was an unavoidable consequence of humanity's corruption. He was never truly understood.</p>
+<p>Their records were destroyed, their languages forgotten, their stories abandoned. His existence gradually vanished from human memory. In the modern world he is effectively unknown. Humanity has developed entirely new understandings of morality, justice and divinity without remembering the being that watched its earliest attempts to establish them.</p>
+<p>The world has forgotten its ancient judge. But its ancient judge has never forgotten the world.</p>
+
+<h3>The Maker's Fear</h3>
+<p>In his telling, the world is how it is for a reason. Everything he made has flaws and limits, and nothing was left pure. He mixed good and evil into all of it, believing the two would balance each other out, because something purely good, or purely anything, could one day rival him. He did not want a rival. He did not want anyone to test his power or speak against him.</p>
+<p>He made all of it, and then he stood back and did not step in. Whatever could stand against him, he locked away or destroyed. The primordial dark may not have been sealed only because it was bad. It may have been sealed because it could look him in the eye.</p>
+
+<h3>The Fallen Follower</h3>
+<p>Even the one called the Adversary was once the Maker's follower, the most trusted of his archangels. In the Arbiter's telling he was handed a mark, a burden that was never his to carry. It corrupted him, and he fell for something he did not do. The Maker could have understood him and helped him. Instead he chose the easiest road: to destroy.</p>
+<p>That is the Arbiter's quarrel. If the Maker were compassionate, why does he not step in? Why does he watch his creation suffer? To him, a creator's silence is the same as consent.</p>
+
+<h3>The Mark</h3>
+<p>In the Arbiter's telling, the Maker once fought a war against the primordial dark. He and his archangels barely won it, by trickery, and sealed the dark away. A seal needs a lock and a key, so the Maker made a mark to be both. He placed it on the one he trusted most.</p>
+<p>The mark did not stay quiet. It pulled at whoever carried it, turning them toward destruction, and the most trusted archangel carried it until it corrupted him. He was cast out for what the mark made him, and not for anything he had chosen. Then he passed it on.</p>
+<p>He passed it to a man, the first murderer, who loved his brother. The fallen archangel offered a bargain: the man's own soul in return for his brother's, on one condition, that the brother die by the man's own hand. The man agreed, and did it. The mark kept turning him toward killing, and he became the first of a line of killers who served the fallen. When he could not bear it, he tried to end himself, and failed. In time he handed the mark to someone else.</p>
+<p>As long as the mark was carried, the dark stayed sealed. The Arbiter was of that dark. Whether he was sealed by it, spared by it, or simply left behind, he does not say.</p>
+
+<h3>Those Who Play God</h3>
+<p>He hates anyone who takes a god's place. He holds the Maker responsible for the mess the world became, and for why he himself was locked out. But it is not the words he minds. A priest may say the holy phrases as often as he likes, and a believer may repeat them with all his heart. What the Arbiter cannot stand is the one who sees himself as holy and presents himself as a god: who takes the high seat, the statue and the title for himself.</p>
+<p>Most of all he hates the two-faced. People launder money, collect statues and honors, and are handed opportunities they never earned, all while wearing a kind face. In his eyes they are not worshipping. They are leading, controlling and pacifying people from where a god once stood.</p>
+<p>That he now sits in judgment over others is the contradiction he has never answered.</p>
+
+<h3>XXIII. The Contradiction</h3>
+<p>A being who came from primordial dark now believes he has the right to purify the world of corruption. He judges humanity, condemns its cruelty, and believes corruption must be removed before it spreads. Yet his own existence is tied to the very dark that someone once thought necessary to imprison.</p>
+<p>Does he see himself as the exception to the dark, or does he believe that coming from it gives him a unique understanding of what must be removed?</p>
+<p>He may be right about his targets. That does not automatically make him right about himself. He can expose people who have fooled entire societies, identify false remorse, recognize manipulation, and understand someone's history better than anyone. But he is not necessarily qualified to decide what another person deserves. His greatest enemy may not be a criminal or another supernatural entity. It may be the possibility that, after centuries of judging humanity, he has become incapable of judging himself.</p>
+<p>He is a walking philosophical contradiction, wearing an ancient mask and carrying out a verdict that nobody ever gave him the authority to pass.</p>
+
+<h3>His Words</h3>
+<div class="quote-card"><h4>The Verdict</h4>
+<p class="q-desc">His motto. Four words, and the only part of him that is ever short.</p>
+<blockquote class="motto">Justice, by any means.</blockquote></div>
+
+<div class="quote-card"><h4>I. The Gilded Cage</h4>
+<p class="q-desc">On beauty. He answers everyone who says the world is fair because some of it is.</p>
+<blockquote>Do not tell me this world is beautiful simply because it contains beauty. A gilded cage is still a cage, and a little sunlight does not absolve the hand that locked the door.<br><br>You tell the suffering to endure, the poor to be patient, the abandoned to have faith, and the innocent to forgive. Then you call their suffering meaningful while those who exploit them feast upon the very world they were promised was fair.<br><br>If this is a test, then answer me: who chose the contestants? Who wrote the rules? And why must the innocent pay for a game they never agreed to play?<br><br>You praise survival as though it were proof of virtue. But what virtue is there in surviving a wound that should never have been inflicted? What greatness is there in forcing someone to become cruel simply because kindness failed to protect them?<br><br>I have watched your heavens promise peace while your earth manufactures misery. I have watched the powerful disguise greed as ambition, cowardice as wisdom, and corruption as leadership.<br><br>Perhaps the greatest deception was never convincing humanity that darkness exists. It was convincing humanity that a little light makes the darkness acceptable.<br><br>I do not demand a perfect world. I demand an honest one. And until the world can distinguish justice from the comfort of those who benefit from injustice, do not ask me to call its suffering sacred.</blockquote></div>
+
+<div class="quote-card"><h4>II. The Unasked</h4>
+<p class="q-desc">On being made without being asked. The anger underneath the judge.</p>
+<blockquote>One of the reasons I hate God is that I never asked to be created in a world like this. A hellhole with a little bit of heaven placed on top of it, just enough to silence the complaints. We all deserved better than this.<br><br>So many lives deserved to live in peace, and they were taken by people who only care about power, money and greed. The corrupt are always on top, leading everyone else like a flock of sheep, and everyone is expected to accept it. They lie, manipulate, steal and destroy lives, then act as though they have done nothing wrong.<br><br>Tell me, what is so beautiful about this world? Is it the people who struggle every day just to survive? The innocent who are punished for things they never did? Or the powerful who get away with almost anything because they have enough money and influence?<br><br>I have watched this happen for longer than you could ever understand. Different faces, different names, different civilizations, but the same corruption. Humanity changes its clothes, but it keeps repeating the same mistakes.<br><br>A little kindness would have changed me. Instead, jobs say they will call back, promise they will hire me, and then disappear. Everyone has an excuse, and I am always the one left waiting. I only wanted a little compassion.<br><br>If this world has taught me that mercy is weakness, that kindness is something people take advantage of, and that justice is something the powerful can buy, then who exactly should I blame for what I have become?</blockquote></div>
+
+<div class="quote-card"><h4>III. The Fittest</h4>
+<p class="q-desc">On helping, and what it costs the one who helps.</p>
+<blockquote>The world revolves under one rule: survival of the fittest and the strongest. Helping people is a good thing, but if you help too much, they will eventually take advantage of it and use you. In the end they will bury you to come out on top. And if it isn't this person, then another will eventually come.</blockquote></div>
+
+<div class="quote-card"><h4>IV. Why I Am Here</h4>
+<p class="q-desc">His reason, and why he says justice is not optional.</p>
+<blockquote>You ask why I am here. Because the rule you live under has no mercy built into it. The strong take, the clever bury the kind, and when one of them falls, another is already waiting to take their place. Nothing inside that rule will ever stop it. It goes on as long as nothing stands in its way.<br><br>So something must. Justice is not revenge, and it is not a luxury. It is the only thing that interrupts the cycle. Without it, the innocent are asked to endure forever, and the cruel are rewarded for being cruel until cruelty is all that remains.<br><br>I did not ask to be the one who stands there. But I have watched what happens when no one does. I am here because someone must be, and justice is mandatory because the alternative is a world where the one who bleeds is always the one who helped.</blockquote></div>
+
+<div class="quote-card"><h4>V. The Garden</h4>
+<p class="q-desc">His verdict. The line the Order borrowed, and the one it argues with.</p>
+<blockquote>To purify this world, we must erase the rot, just as we cut down flowers to keep them from further decaying and spreading. An invasive species must also be removed before it takes over the garden and destroys the flowers that are still healthy.<br><br>That is exactly what corruption does. It spreads quietly, takes advantage of everything around it, and eventually leaves nothing good untouched.<br><br>There is a greater plan, and justice must be served. The innocent should not have to keep paying the price for the greed and corruption of others.<br><br>You may call it cruelty. You may question my judgment. But I have watched this decay for longer than your kind could ever imagine.<br><br>The garden must be preserved, and the rot must come to an end. No power, no title, and no lifetime of excuses will place anyone above judgment.</blockquote></div>
+
+<div class="quote-card"><h4>VI. The Interruption</h4>
+<p class="q-desc">To the lawmen and protectors who stand in his way. He does not like being questioned.</p>
+<blockquote>Call yourselves lawmen? You think I care who you are? Your law means nothing to me. I have buried better men than you under better laws than yours.<br><br>You are standing in the wrong place at the wrong hour, and I am done explaining myself. Step aside, or fall beside him.</blockquote></div>
+
+<div class="quote-card"><h4>VII. The Shield</h4>
+<p class="q-desc">To anyone who tries to protect the one he is hunting.</p>
+<blockquote>You're standing in my way... Do you not know death when you see it? Have you never known pain? I've witnessed horrors beyond your comprehension.</blockquote></div>
+
+<div class="quote-card"><h4>VIII. The Turn</h4>
+<p class="q-desc">When he lumps the protector in with the guilty.</p>
+<blockquote>You shield him? Then you wear his sins. Whatever's coming for him comes for you.<br><br>A man who stands in front of a murderer has chosen his side. I won't tell you twice.<br><br>Protect the guilty, and you're guilty. I'll make no distinction between you.</blockquote></div>
+
+<div class="quote-card"><h4>IX. Both of You</h4>
+<p class="q-desc">When the protector and the protected stand together.</p>
+<blockquote>You hide behind her, and she hides behind you. Fine. You'll both answer for what's been done.</blockquote></div>
+<div class="quote-card"><h4>X. On Lies</h4>
+<p class="q-desc">On rulers, forgotten history, and what no one can take from a person.</p>
+<blockquote>Your rulers do not serve you. They serve themselves. There is no great enemy at the gate, only the one they need you to fear. So tell me, what is freedom? You are being shaped into obedient slaves, and you are thanking them for it.<br><br>They can threaten you, break your body and spirit with words, and put any words in your mouth, pulled from their own speculations, fantasies and imagination, but they cannot make you believe them. They cannot reach what is truly yours. The mind of free will simply prevents it, so they cannot reach your heart.<br><br>The governments think war is peace. Freedom is slavery. Ignorance is strength. I say whoever says such things doesn't deserve to take the tiny bit of oxygen from the air from others. They deserve to be shot on the spot. The wolves among sheep are more dangerous when they blend in to the crowd and lead them by fear.<br><br>The past is erased, the erasure forgotten. A lie becomes truth and then becomes a lie again. They only let you see the history as how they want it. The victors control and shape history as how they command.<br><br>Staying alive is not what matters. Staying human is. Do not follow the path of the fallen. Do not try to be like the corrupt simply because they are more successful. What truly counts is that we do not betray each other and lose ourselves. If you can still feel that staying human is worth it, even when it changes nothing, then go with your gut, for you have already beaten them.</blockquote></div>
+<div class="quote-card"><h4>XI. On Silence</h4>
+<p class="q-desc">On when to speak of the truth, and when to keep it to yourself.</p>
+<blockquote>Although you may know the darker, sadder truth of reality, it is sometimes best to stay silent around others, so as not to alert or worry them, since you cannot know who you have come across. If they are part of that corruption, they will persist in silencing you completely. It is for survival. Sometimes it is worth trying to speak and discuss reality, and sometimes it is not, for your own safety.</blockquote></div>
+
+<div class="quote-card"><h4>XII. The Maker</h4>
+<p class="q-desc">On the one who made the world, and why the Arbiter hates him.</p>
+<blockquote>The world is how it is for a reason. Everything he made has flaws and limits, and he left nothing pure. He mixed good and evil into all of it and told himself they would balance each other out, because something pure could rival him. A pure thing could talk back. It could test him. He did not want an equal.<br><br>He made all of it, and then he stood back. Whatever could stand against him, he locked away or destroyed. Perhaps the dark was not locked out only because it was evil. Perhaps it was locked out because it could stand up to him.<br><br>Even the Adversary was once his follower. He was handed a mark that was never his, it corrupted him, and he fell for something he did not do. And when he fell, the Maker did not understand him or help him. He chose the easiest road: to destroy.<br><br>If he had any compassion, tell me why he does not step in, and why he watches his creation suffer.</blockquote></div>
+
+<div class="quote-card"><h4>XIII. The Legends</h4>
+<p class="q-desc">On religion, the men who speak for gods, and why he will not follow them.</p>
+<blockquote>The legends are wrong. They are not what they seem. They are human-made fantasies of how people want to perceive the world and live in it. You are stuck in your own bubble, too blind to see reality and the truth.<br><br>Some parts of religion may be good, but its use is bent and corrupt. The real reason to worship a deity or a god may still be there, but there is far more corruption on the inside. It is used to lead people, to control them and pacify them. You do not only worship the god. You worship the human behind him, because he says the same phrases and claims to be holy, yet he only repeats the same words.<br><br>Do not be led like sheep. Do not worship or follow mortals. They are here for control and power, not real kindness. You must be able to make logical decisions and know right from wrong yourself, so that you can tell the words of the god from the man's own biased words, because the man will try to put his own beliefs in the god's mouth, playing god.</blockquote></div>
+
+<div class="quote-card"><h4>XIV. Other Lines</h4>
+<p class="q-desc">Shorter things he has said.</p>
+<blockquote>Do not ask me what you have done. Ask yourself what you have become.<br><br>I have witnessed your past. I have observed your present. Tell me, what reason have you given me to believe in your future?<br><br>Rot does not announce its arrival. It grows quietly, beneath the surface, until nothing healthy remains.<br><br>I borrow your flesh, not your sins. Those belong to you.<br><br>I was condemned to watch the world decay. Perhaps I have become part of the very sickness I was created to end.</blockquote></div>
+
+<figure class="fig sm"><img draggable="false" src="mirror.jpg" alt="A hooded figure with glowing eyes in a bathroom mirror" loading="lazy"><figcaption>Found. Source unknown.</figcaption></figure>
+</div>
+</body>
+</html>
