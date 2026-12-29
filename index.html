@@ -400,6 +400,7 @@ if(sorrowText.length<50)return showErr('Your sorrow is too shallow. Describe it 
 if(sorrowText.length>500)return showErr('Your sorrow is too vast. A simple burden is all that is required, no more than 500 characters.');
 if(!notBot.checked)return showErr('You must confirm you are not a sorrow-less machine.');
 ring('C4','8n');
+if(window.saveSubmission){window.saveSubmission({name:nameText,email:$('email').value,sorrow:sorrowText}).catch(()=>{})}
 try{localStorage.setItem('lastSubmissionTime',Date.now())}catch(e){}
 messageDiv.textContent='Your burden has been archived. Please do not wait for an answer right away. It takes time for members to be online, and the decision is not made by one person. It is made by many, by vote, yes or no. If you are chosen, you will be told once, through the contact form. Most are not told.';
 messageDiv.className='mt-4 p-4 text-center rounded-lg max-w-md bg-gray-800 text-weeping-gold';
@@ -410,6 +411,13 @@ document.addEventListener('mousemove',e=>{cursor.style.left=e.pageX+'px';cursor.
 document.querySelectorAll('a,button,.cursor-pointer,input,textarea,summary').forEach(el=>{el.addEventListener('mouseover',()=>cursor.classList.add('hovering'));el.addEventListener('mouseout',()=>cursor.classList.remove('hovering'))});
 document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
 });
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore, collection, addDoc, serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {firebaseConfig} from "./firebase-config.js";
+const db=getFirestore(initializeApp(firebaseConfig));
+window.saveSubmission=d=>addDoc(collection(db,"submissions"),{...d,createdAt:serverTimestamp()});
 </script>
 </body>
 </html>
