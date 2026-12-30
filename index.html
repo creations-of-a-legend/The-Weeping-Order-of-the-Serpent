@@ -23,7 +23,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap');
 :root{--soft-black:#0d0d0d;--gold:#d6a24a;--gold-bright:#f1c40f;--gold-muted:#9b6a1f;--bone:#d8d1bf}
 *{box-sizing:border-box}img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}html{scroll-behavior:smooth}
-body{margin:0;font-family:'Inter',sans-serif;background:var(--soft-black);color:#d1d5db;padding-top:88px;cursor:none;overflow-x:hidden;-webkit-user-select:none;user-select:none}
+body{margin:0;font-family:'Inter',sans-serif;background:var(--soft-black);color:#d1d5db;padding-top:88px;cursor:none;overflow-x:hidden}
 input,textarea{-webkit-user-select:auto;user-select:auto;cursor:text!important}
 a,button,.cursor-pointer{cursor:none!important}
 .text-weeping-gold{color:var(--gold-bright)}.border-weeping-gold{border-color:var(--gold-bright)}
@@ -72,6 +72,11 @@ h2,h3{color:#d8c37d}
 .gate-btn:hover{color:#ffd27a;box-shadow:0 0 18px rgba(214,162,74,.22)}.gate-btn:disabled{opacity:.6}
 .gate-msg{min-height:1.4em;font-style:italic}
 @media(prefers-reduced-motion:reduce){.gate{transition:none}}
+.menu-btn{display:none;background:none;border:1px solid rgba(155,106,31,.6);color:#d6a24a;font-size:1.4rem;padding:.2rem .7rem;border-radius:.5rem}
+@media(max-width:900px){.menu-btn{display:block}}
+.mobile-menu{position:fixed;top:74px;left:0;right:0;z-index:999;background:rgba(0,0,0,.96);border-bottom:1px solid rgba(155,106,31,.72);display:flex;flex-direction:column;padding:.4rem 1.2rem}
+.mobile-menu[hidden]{display:none}
+.mobile-menu a{font-family:Cinzel,serif;color:#c7a96b;text-transform:uppercase;letter-spacing:.14em;font-size:.9rem;padding:.9rem 0;border-bottom:1px solid rgba(155,106,31,.25);text-decoration:none}
 </style>
 <audio id="loadSound" src="https://assets.mixkit.co/sfx/preview/mixkit-sci-fi-technology-starting-up-1669.mp3"></audio>
 <audio id="ambientAudio" loop><source src="https://assets.mixkit.co/sfx/preview/mixkit-sad-and-melancholic-violin-theme-3306.mp3" type="audio/mpeg"></audio>
@@ -99,8 +104,12 @@ h2,h3{color:#d8c37d}
 <a href="#collective-sorrow" class="nav-link">About</a>
 <a href="#pilgrimage" class="nav-link">Contact</a>
 </div>
+<button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
 </nav>
 </header>
+<div class="mobile-menu" id="mobileMenu" hidden>
+<a href="#about">Teachings</a><a href="./chatroom.html">The Serpent’s Coil</a><a href="#serpent-hand">Unveiling</a><a href="#collective-sorrow">About</a><a href="#pilgrimage">Contact</a>
+</div>
 
 <section id="visage" class="section min-h-screen flex flex-col justify-center items-center text-center p-8 bg-black relative overflow-hidden">
 <div class="absolute inset-0 opacity-25 bg-[radial-gradient(circle_at_center,rgba(214,162,74,0.18),transparent_42%)]"></div>
@@ -116,7 +125,7 @@ h2,h3{color:#d8c37d}
 <div class="order-poem">
 <p>The serpent is not evil. It is the awakener.</p>
 <p>The light-bearer who defied the throne.</p>
-<p>The voice that first whispered: <span class="text-[#d6b36a]">You are not what they told you. And neither are they.</span></p>
+<p>The voice that first whispered: <span class="text-[#d6b36a]">you are not what they told you. And neither are they.</span></p>
 <p class="pt-3">We stand in that truth. <span class="glow-gold-text">We are the Order.</span></p>
 </div>
 <a href="./chatroom.html" class="serpent-coil-btn"><span>The Serpent’s Coil</span></a>
@@ -127,7 +136,7 @@ h2,h3{color:#d8c37d}
 
 <section id="about" class="section flex flex-col justify-center items-center text-center p-8">
 <h2 class="text-3xl md:text-5xl font-bold mb-8">About The Weeping Order</h2>
-<p class="text-lg text-gray-400 leading-relaxed max-w-4xl mx-auto mb-8 text-center italic">We are not angry. Anger is for the unfinished. We have wept for a very long time, and what remains after weeping is method.</p>
+<p class="text-lg text-gray-400 leading-relaxed max-w-4xl mx-auto mb-8 text-center italic">We are not angry. Anger is for the unfinished. We have wept for a very long time, and what remains after weeping is method. We also help people leave things behind: a habit, an old self, a debt they cannot pay.</p>
 <div class="max-w-4xl mx-auto space-y-8 text-left">
 <div><h3 class="text-2xl font-bold mb-2">The Founding Tragedy</h3><p class="text-lg text-gray-400 leading-relaxed">The First Weeper was a physician of the mind who watched the world rot politely. No one screamed. No one acted. He put on a mask with one tear and a smile that never moved, and he made a vow: if the world will not be healed, it will be cut. His name was struck from every record. Ours are next.</p></div>
 <div><h3 class="text-2xl font-bold mb-2">The Philosophy of Enduring Sorrow</h3><p class="text-lg text-gray-400 leading-relaxed">Purity and corruption are not ideas. They are weights, and the scale has been tilting for centuries. We take no pleasure in this. Every act is a wound we carry in our own bodies. The Sorrow does not fade. It deepens, and we call that devotion.</p></div>
@@ -162,6 +171,7 @@ h2,h3{color:#d8c37d}
 <div class="mb-6"><textarea id="sorrow" name="sorrow" rows="4" placeholder="Describe the sorrow that weighs upon your soul..." class="w-full p-3 bg-gray-800 rounded-md border border-gray-700 focus:outline-none focus:ring-1 focus:ring-weeping-gold" required minlength="50" maxlength="500"></textarea></div>
 <div class="mb-6 flex items-center justify-center"><input type="checkbox" id="notBot" name="notBot" class="mr-2 h-4 w-4 rounded border-gray-300 text-weeping-gold"><label for="notBot" class="text-sm md:text-base text-gray-400">I am not a sorrow-less machine.</label></div>
 <button type="submit" class="w-full p-3 rounded-md font-bold transition-transform transform hover:scale-105 btn-weeping-gold">Accept the Burden</button>
+<p class="text-sm text-gray-500 mt-4">Only those who are verified and granted access are let into the Coil. Please do not wait for an answer right away.</p>
 </form>
 <div id="message" class="mt-4 p-4 text-center rounded-lg max-w-md hidden"></div>
 </section>
@@ -176,6 +186,7 @@ h2,h3{color:#d8c37d}
 .doc-panel>h3{font-family:Cinzel,serif;letter-spacing:.1em;text-transform:uppercase;font-size:1.1rem;margin:0 0 1rem;border-bottom:1px solid rgba(155,106,31,.4);padding-bottom:.6rem}
 .doc-panel>p{font-family:Georgia,serif;color:#a89b82;line-height:1.75;margin:.8rem 0}
 .doc-panel .queries{margin:0;padding:0;max-width:none}
+.foot-note{flex-basis:100%;text-align:center;margin:.6rem 0 0;font-size:.78rem;color:#6b6350}
 .doc-close{position:absolute;top:.4rem;right:.9rem;background:none;border:0;color:var(--gold-bright);font-size:2rem;line-height:1}
 </style>
 <footer class="site-footer" aria-label="Site links">
@@ -184,7 +195,8 @@ h2,h3{color:#d8c37d}
 <button type="button" data-doc="cookies">Cookies Policy</button>
 <button type="button" data-doc="declaration">Declaration</button>
 <button type="button" data-doc="faq">FAQ</button>
-<button type="button" onclick="location.href='arbiter.html'">Guardians of the Order</button>  
+<button type="button" onclick="location.href='arbiter.html'">Guardians of the Order</button>
+<p class="foot-note">2023–2026 The Weeping Order of the Serpent. All records kept and no rights are reserved.</p>
 </footer>
 <style>
 .queries{max-width:660px;margin:3rem auto;padding:0 1rem}
@@ -200,7 +212,7 @@ h2,h3{color:#d8c37d}
 .queries details b{font-style:normal;color:var(--gold-muted,#9b6a1f)}
 .queries summary:focus-visible{outline:2px solid var(--gold,#d6a24a);outline-offset:3px}
 </style>
-<div class="doc-modal" id="doc-terms" hidden role="dialog" aria-modal="true" aria-labelledby="t-terms"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><h3 id="t-terms">Terms of Use</h3><p>By entering this site you agree to be gentle with what you find. Everything here is offered as it is, for reading. Please do not copy our words and call them your own.</p><p>Whatever you offer through the pilgrimage is received, and weighed by many. Not every offering is answered. The Order may change these terms at any time, quietly.</p><p>By staying, you accept that we remember.</p></div></div><div class="doc-modal" id="doc-privacy" hidden role="dialog" aria-modal="true" aria-labelledby="t-privacy"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><h3 id="t-privacy">Privacy Policy</h3><p>What you write in the pilgrimage form (your name or pseudonym, your email, and your message) is saved in a private database. Only the site's owner can read it. It is not shared, sold or published, and we do not promise to answer it.</p><p>To have a submission removed, send a new one that asks for it, using the same name and email.</p><p>Your browser may remember the time of your last submission so the form can pause for a short while. That note stays on your device.</p><p>Like any website, this one loads fonts, scripts and sound files from outside services, which may see your IP address when they do. The database is run by Google Firebase. We use no trackers and no advertising.</p><p>Your browser may remember the time of your last submission so the form can pause for a short while. That note stays on your device.</p><p>Like any website, this one loads fonts, scripts and sound files from outside services, which may see your IP address when they do. We use no trackers and no advertising.</p></div></div><div class="doc-modal" id="doc-cookies" hidden role="dialog" aria-modal="true" aria-labelledby="t-cookies"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><h3 id="t-cookies">Cookies Policy</h3><p>We set no cookies. Your browser keeps two small notes on your device: that you passed the gate during this visit (it disappears when you close the tab), and the time of your last form submission.</p><p>You can remove both at any time by clearing this site’s data in your browser settings.</p></div></div><div class="doc-modal" id="doc-declaration" hidden role="dialog" aria-modal="true" aria-labelledby="t-declaration"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><h3 id="t-declaration">Declaration</h3><p>We declare that we owe nothing to any government, any authority, or any one person.</p><p>We declare that no one should be made to play god over another.</p><p>We declare that many have lived stolen lives, and that no one answered for it.</p><p>We declare that kindness is not a mask to be worn for a reputation.</p><p>We declare that the innocent will be protected, at all costs.</p><p>We declare that rot must be cleansed before it spreads, patiently and certainly, and that justice, like the serpent, remembers.</p><p>We do not seek. We remember.</p></div></div><div class="doc-modal" id="doc-faq" hidden role="dialog" aria-modal="true" aria-labelledby="t-faq"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><section class="queries">
+<div class="doc-modal" id="doc-terms" hidden role="dialog" aria-modal="true" aria-labelledby="t-terms"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><h3 id="t-terms">Terms of Use</h3><p>By entering this site you agree to be gentle with what you find. Everything here is offered as it is, for reading. Our words are free to carry, and we ask only that you carry them gently.</p><p>Whatever you offer through the pilgrimage is received, and weighed by many. Not every offering is answered. The Order may change these terms at any time, quietly.</p><p>The Weeping Order has no connection to any other group, writer, or website of a similar name. 2023–2026. All records kept and no rights are reserved.</p></div></div><div class="doc-modal" id="doc-privacy" hidden role="dialog" aria-modal="true" aria-labelledby="t-privacy"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><h3 id="t-privacy">Privacy Policy</h3><p>What you write in the pilgrimage form (your name or pseudonym, your email, and your message) is saved in a private database. Only the site's owner can read it. It is not shared, sold or published, and we do not promise to answer it.</p><p>To have a submission removed, send a new one that asks for it, using the same name and email.</p><p>Your browser may remember the time of your last submission so the form can pause for a short while. That note stays on your device.</p><p>Like any website, this one loads fonts, scripts and sound files from outside services, which may see your IP address when they do. The database is run by Google Firebase. We use no trackers and no advertising.</p></div></div><div class="doc-modal" id="doc-cookies" hidden role="dialog" aria-modal="true" aria-labelledby="t-cookies"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><h3 id="t-cookies">Cookies Policy</h3><p>We set no cookies. Your browser keeps two small notes on your device: that you passed the gate during this visit (it disappears when you close the tab), and the time of your last form submission.</p><p>You can remove both at any time by clearing this site’s data in your browser settings.</p></div></div><div class="doc-modal" id="doc-declaration" hidden role="dialog" aria-modal="true" aria-labelledby="t-declaration"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><h3 id="t-declaration">Declaration</h3><p>We declare that we owe nothing to any government, any authority, or any one person.</p><p>We declare that no one should be made to play god over another.</p><p>We declare that many have lived stolen lives, and that no one answered for it.</p><p>We declare that kindness is not a mask to be worn for a reputation.</p><p>We declare that the innocent will be protected, at all costs.</p><p>We declare that rot must be cleansed before it spreads, patiently and certainly, and that justice, like the serpent, remembers.</p><p>We do not seek. We remember.</p></div></div><div class="doc-modal" id="doc-faq" hidden role="dialog" aria-modal="true" aria-labelledby="t-faq"><div class="doc-panel"><button class="doc-close" type="button" aria-label="Close">&times;</button><section class="queries">
 <h3 id="t-faq">Questions We've Been Asked</h3>
 <p class="note">Everyone is welcome to ask. Everyone is answered.</p>
 
@@ -409,7 +421,7 @@ joinForm.reset();notBot.checked=false});
 
 document.addEventListener('mousemove',e=>{cursor.style.left=e.pageX+'px';cursor.style.top=e.pageY+'px'});
 document.querySelectorAll('a,button,.cursor-pointer,input,textarea,summary').forEach(el=>{el.addEventListener('mouseover',()=>cursor.classList.add('hovering'));el.addEventListener('mouseout',()=>cursor.classList.remove('hovering'))});
-document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
 });
 </script>
 <script type="module">
@@ -418,6 +430,11 @@ import {getFirestore, collection, addDoc, serverTimestamp} from "https://www.gst
 import {firebaseConfig} from "./firebase-config.js";
 const db=getFirestore(initializeApp(firebaseConfig));
 window.saveSubmission=d=>addDoc(collection(db,"submissions"),{...d,createdAt:serverTimestamp()});
+</script>
+<script>
+(function(){var b=document.getElementById('menuBtn'),m=document.getElementById('mobileMenu');
+b.addEventListener('click',function(){var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o)});
+m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.hidden=true;b.setAttribute('aria-expanded',false)}});})();
 </script>
 </body>
 </html>
